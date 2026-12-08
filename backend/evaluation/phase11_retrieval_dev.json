@@ -1,0 +1,135 @@
+[
+  {
+    "id": "dev-evidence-entropy",
+    "category": "text",
+    "question": "What value does the chapter give for entropy in bits when classes are evenly split, and when a group is pure?",
+    "expected_answer": "One bit for an evenly split binary group; zero for a pure group. The sentence crosses PDF pages 33–34.",
+    "expected_evidence_ids": [
+      "chunk-text-075"
+    ]
+  },
+  {
+    "id": "dev-evidence-odds",
+    "category": "formula",
+    "question": "A fitted loan classifier changes a log-odds coefficient by one unit of a feature. How does a coefficient translate into a multiplicative change in the odds?",
+    "expected_answer": "The odds multiplier is exp(coefficient), as in the worked credit example on PDF page 21.",
+    "expected_evidence_ids": [
+      "chunk-formula-logistic-odds-multiplier"
+    ]
+  },
+  {
+    "id": "dev-evidence-flatness",
+    "category": "text",
+    "question": "How does the book distinguish a local minimum from the smallest possible objective value over all parameters?",
+    "expected_answer": "A global minimum is lowest over all settings; a local minimum is lower than nearby settings but not necessarily lowest everywhere (PDF 13).",
+    "expected_evidence_ids": [
+      "chunk-text-025"
+    ]
+  },
+  {
+    "id": "dev-evidence-error-difference",
+    "category": "formula",
+    "question": "By how much did an estimate undershoot the observed target if the observed value was 14 and the prediction was 11? Express this as a residual.",
+    "expected_answer": "Residual = actual minus predicted = +3 (formula PDF 15).",
+    "expected_evidence_ids": [
+      "chunk-formula-regression-residual"
+    ]
+  },
+  {
+    "id": "dev-evidence-rmse",
+    "category": "formula",
+    "question": "What error measure takes the square root after averaging the squared errors and why are its units comparable with the target?",
+    "expected_answer": "RMSE reverses the squaring in MSE, giving the original target units (PDF 18).",
+    "expected_evidence_ids": [
+      "chunk-formula-root-mean-squared-error"
+    ]
+  },
+  {
+    "id": "dev-evidence-one-hot",
+    "category": "text",
+    "question": "Why does encoding categories as separate indicator columns avoid treating label numbers as an ordering?",
+    "expected_answer": "Categorical values need indicators rather than an arbitrary numerical order; the book describes one-hot encoding on PDF 6.",
+    "expected_evidence_ids": [
+      "chunk-text-007"
+    ]
+  },
+  {
+    "id": "dev-evidence-mean-location",
+    "category": "formula",
+    "question": "After regrouping points around their nearest centres, which quantity do I recompute to reposition each centre?",
+    "expected_answer": "Replace each centroid with the coordinate-wise mean of assigned points (PDF 43).",
+    "expected_evidence_ids": [
+      "chunk-formula-cluster-centroid"
+    ]
+  },
+  {
+    "id": "dev-evidence-table-network",
+    "category": "table",
+    "question": "Which activation does the table associate with the output of a yes/no model, and which is the standard default for hidden layers?",
+    "expected_answer": "The activation table on PDF 40 lists sigmoid for binary output and ReLU for hidden layers.",
+    "expected_evidence_ids": [
+      "chunk-table-8.2.1"
+    ]
+  },
+  {
+    "id": "dev-evidence-pca-components",
+    "category": "formula",
+    "question": "What fraction expresses how much of the total variability is captured by one principal component?",
+    "expected_answer": "Variance along the component divided by total variance (PDF 45).",
+    "expected_evidence_ids": [
+      "chunk-formula-explained-variance-ratio"
+    ]
+  },
+  {
+    "id": "dev-evidence-separate",
+    "category": "mixed",
+    "question": "Compare the number of clusters pictured in Figure 9.1.1 with the main k-means choice stated in Table 9.3.1, and say whether the table gives hard assignments or membership probabilities.",
+    "expected_answer": "The figure depicts three clusters; the table says the main choice is the number of clusters and k-means returns one cluster per example.",
+    "expected_evidence_ids": [
+      "chunk-figure-9.1.1",
+      "chunk-table-9.3.1"
+    ]
+  },
+  {
+    "id": "dev-evidence-loocv",
+    "category": "text",
+    "question": "What is the limiting case of cross-validation with a single example in each held-out fold? How many training fits are needed?",
+    "expected_answer": "Leave-one-out: as many fits as examples (PDF 25).",
+    "expected_evidence_ids": [
+      "chunk-text-054"
+    ]
+  },
+  {
+    "id": "dev-evidence-bayes-independence",
+    "category": "text",
+    "question": "Why might correlated words make Naïve Bayes probabilities too confident even when the model ranks examples well?",
+    "expected_answer": "It treats correlated clues as independent, giving poor calibration and overconfidence (PDF 31).",
+    "expected_evidence_ids": [
+      "chunk-text-070"
+    ]
+  },
+  {
+    "id": "dev-figure-roc-legend",
+    "category": "figure",
+    "question": "Read the legend of Figure 5.3.1: what AUC does it print for each of the two models and what is k for k-NN?",
+    "expected_answer": "Logistic regression has AUC 0.86; k-NN with k=15 has AUC 0.95 (PDF 27).",
+    "expected_evidence_ids": ["chunk-figure-5.3.1"],
+    "expected_fragments": ["Logistic regression (AUC=0.86)", "k-NN (k=15) (AUC=0.95)"]
+  },
+  {
+    "id": "dev-figure-gaussian-legend",
+    "category": "figure",
+    "question": "Which mean and standard deviation pairs are printed in the left legend of Figure 2.2.1, and what correlation is printed on the right?",
+    "expected_answer": "The mean/standard-deviation pairs are (0, 1), (0, 2), and (2, 0.7); the right panel prints rho = 0.7 (PDF 12).",
+    "expected_evidence_ids": ["chunk-figure-2.2.1"],
+    "expected_fragments": ["μ = 0, σ = 1", "μ = 0, σ = 2", "μ = 2, σ = 0.7", "ρ = 0.7"]
+  },
+  {
+    "id": "dev-figure-activation-lines",
+    "category": "figure",
+    "question": "In Figure 8.2.1, which activation is a dashed line, and how does it differ from the solid ReLU line for negative inputs?",
+    "expected_answer": "Leaky ReLU is dashed purple and slopes below zero for negative inputs; solid green ReLU stays at zero there (PDF 39).",
+    "expected_evidence_ids": ["chunk-figure-8.2.1"],
+    "expected_fragments": ["purple dashed", "ReLU stays at zero for negative inputs"]
+  }
+]

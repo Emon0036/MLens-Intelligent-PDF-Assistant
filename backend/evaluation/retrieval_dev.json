@@ -1,0 +1,125 @@
+[
+  {
+    "id": "direct-knn",
+    "category": "direct",
+    "question": "What does k-NN predict for a classification task?",
+    "expected_evidence_ids": [
+      "chunk-text-064"
+    ]
+  },
+  {
+    "id": "direct-cross-validation",
+    "category": "direct",
+    "question": "What is k-fold cross-validation, and how are the fold scores combined?",
+    "expected_evidence_ids": [
+      "chunk-text-053"
+    ]
+  },
+  {
+    "id": "paraphrase-leakage",
+    "category": "paraphrase",
+    "question": "Why should I estimate a feature scaler from the training split rather than fitting it to all rows before testing?",
+    "expected_evidence_ids": [
+      "chunk-text-052"
+    ]
+  },
+  {
+    "id": "paraphrase-svm",
+    "category": "paraphrase",
+    "question": "Which training points actually set the position of the separator in a support vector machine?",
+    "expected_evidence_ids": [
+      "chunk-text-081"
+    ]
+  },
+  {
+    "id": "paraphrase-imbalance",
+    "category": "paraphrase",
+    "question": "If almost everything is legitimate, how can a predictor look right most of the time while never finding fraud?",
+    "expected_evidence_ids": [
+      "chunk-content-p26-b008-l01"
+    ]
+  },
+  {
+    "id": "figure-loan",
+    "category": "figure",
+    "question": "What decisions and outcomes are shown in the Figure 7.1.1 loan approval tree?",
+    "expected_evidence_ids": [
+      "chunk-figure-7.1.1"
+    ]
+  },
+  {
+    "id": "figure-step-size",
+    "category": "figure",
+    "question": "Which figure contrasts gradient descent with learning rates of 0.1 and 0.6?",
+    "expected_evidence_ids": [
+      "chunk-figure-2.3.1"
+    ]
+  },
+  {
+    "id": "figure-learning-curves",
+    "category": "figure",
+    "question": "What does Figure 5.5.1 say the widening gap between training and validation loss signals?",
+    "expected_evidence_ids": [
+      "chunk-figure-5.5.1"
+    ]
+  },
+  {
+    "id": "table-appendix",
+    "category": "table_comparison",
+    "question": "In Table A.1.1, compare the scaling needs and interpretability of a decision tree and a kernel SVM.",
+    "expected_evidence_ids": [
+      "chunk-table-A.1.1"
+    ]
+  },
+  {
+    "id": "table-penalties",
+    "category": "table_comparison",
+    "question": "Which penalties are compared for ordinary least squares, ridge and lasso, and which can set weights exactly to zero?",
+    "expected_evidence_ids": [
+      "chunk-table-3.5.1"
+    ]
+  },
+  {
+    "id": "formula-bayes",
+    "category": "formula",
+    "question": "What expression relates the posterior to the likelihood, prior and probability of the evidence?",
+    "expected_evidence_ids": [
+      "chunk-formula-bayes-theorem"
+    ]
+  },
+  {
+    "id": "formula-house-example",
+    "category": "formula",
+    "question": "How is the predicted price obtained from floor area and age in the book’s worked house-price model?",
+    "expected_evidence_ids": [
+      "chunk-formula-house-price-model",
+      "chunk-content-p16-b011-l01"
+    ]
+  },
+  {
+    "id": "formula-harmonic-mean",
+    "category": "formula",
+    "question": "What is the harmonic mean of precision and recall, and which classification measure uses it?",
+    "expected_evidence_ids": [
+      "chunk-formula-f1-score"
+    ]
+  },
+  {
+    "id": "mixed-shared-number",
+    "category": "mixed",
+    "question": "Compare what Table 5.3.1 and Figure 5.3.1 each show about classification performance.",
+    "expected_evidence_ids": [
+      "chunk-table-5.3.1",
+      "chunk-figure-5.3.1"
+    ]
+  },
+  {
+    "id": "mixed-gradient",
+    "category": "mixed",
+    "question": "How does the gradient descent update rule relate to the two learning rates shown in Figure 2.3.1?",
+    "expected_evidence_ids": [
+      "chunk-figure-2.3.1",
+      "chunk-formula-gradient-descent-step"
+    ]
+  }
+]

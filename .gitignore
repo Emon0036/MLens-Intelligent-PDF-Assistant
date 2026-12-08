@@ -1,0 +1,40 @@
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node and Vite
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Local and generated files
+.cache/
+tmp/
+temp/
+*.tmp
+*.log
+/artifacts/
+*.faiss
+.DS_Store
+Thumbs.db
+
+# Keep the supplied textbook local until redistribution is cleared.
+/Machine_Learning_Essentials.pdf
+/backend/data/extracted/
+/backend/data/figures/
+/backend/data/processed/

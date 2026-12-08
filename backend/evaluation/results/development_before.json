@@ -1,0 +1,2762 @@
+{
+  "suite": "development",
+  "mode": "live_local_retrieval_no_answer_generation",
+  "document_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "chunks_sha256": "370e08066ddd377cb89b7cb26dd44e669ec34fd7f5ed2b88e277f12eb04aed17",
+  "index_sha256": "3523bf688a5004ad978bfc4b6e4463505aa84966c8c003b5651970d8586c5a45",
+  "settings": {
+    "semantic_candidates": 15,
+    "keyword_candidates": 15,
+    "top_k": 7,
+    "rrf_constant": 60
+  },
+  "summary": {
+    "questions": 30,
+    "all_evidence_count": 30,
+    "mean_recall": 1.0,
+    "mean_reciprocal_rank": 0.8677777777777778,
+    "visual_fragments_complete": 0,
+    "visual_cases": 3
+  },
+  "results": [
+    {
+      "id": "direct-knn",
+      "category": "direct",
+      "question": "What does k-NN predict for a classification task?",
+      "expected_evidence_ids": [
+        "chunk-text-064"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-072",
+          "pdf_page": 32,
+          "section": "Chapter 6 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-064",
+          "pdf_page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-table-6.2.1",
+          "pdf_page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "table",
+          "label": "Table 6.2.1",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-figure-6.1.1",
+          "pdf_page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "figure",
+          "label": "Figure 6.1.1",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 11
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-003",
+          "pdf_page": 2,
+          "section": "Preface",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 14,
+          "keyword_parent_rank": 10
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-071",
+          "pdf_page": 31,
+          "section": "Chapter 6 Summary",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-table-4.4.1",
+          "pdf_page": 22,
+          "section": "4.4 Generative and Discriminative Approaches",
+          "type": "table",
+          "label": "Table 4.4.1",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 4
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "expected_retrieved": [
+          "chunk-text-064"
+        ]
+      }
+    },
+    {
+      "id": "direct-cross-validation",
+      "category": "direct",
+      "question": "What is k-fold cross-validation, and how are the fold scores combined?",
+      "expected_evidence_ids": [
+        "chunk-text-053"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-formula-cross-validation-mean",
+          "pdf_page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-053",
+          "pdf_page": 24,
+          "section": "5.2 Cross-Validation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-054",
+          "pdf_page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-figure-5.2.1",
+          "pdf_page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "figure",
+          "label": "Figure 5.2.1",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-046",
+          "pdf_page": 21,
+          "section": "4.3 More Than Two Classes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 9
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-078",
+          "pdf_page": 34,
+          "section": "7.2 Ensemble Methods",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 15,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-062",
+          "pdf_page": 28,
+          "section": "Chapter 5 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 4
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "expected_retrieved": [
+          "chunk-text-053"
+        ]
+      }
+    },
+    {
+      "id": "paraphrase-leakage",
+      "category": "paraphrase",
+      "question": "Why should I estimate a feature scaler from the training split rather than fitting it to all rows before testing?",
+      "expected_evidence_ids": [
+        "chunk-text-052"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-051",
+          "pdf_page": 24,
+          "section": "5.1 Splitting the Data",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-038",
+          "pdf_page": 18,
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-formula-standardisation",
+          "pdf_page": 18,
+          "section": "3.5 Regularisation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 14
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-062",
+          "pdf_page": 28,
+          "section": "Chapter 5 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 14,
+          "keyword_parent_rank": 13
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-052",
+          "pdf_page": 24,
+          "section": "5.1 Splitting the Data",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-066",
+          "pdf_page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-111",
+          "pdf_page": 47,
+          "section": "A.2 Project Checklist",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 2
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 0.2,
+        "expected_retrieved": [
+          "chunk-text-052"
+        ]
+      }
+    },
+    {
+      "id": "paraphrase-svm",
+      "category": "paraphrase",
+      "question": "Which training points actually set the position of the separator in a support vector machine?",
+      "expected_evidence_ids": [
+        "chunk-text-081"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-080",
+          "pdf_page": 35,
+          "section": "7.3 Support Vector Machines",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-081",
+          "pdf_page": 35,
+          "section": "7.3 Support Vector Machines",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-figure-7.3.1",
+          "pdf_page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "figure",
+          "label": "Figure 7.3.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-formula-cluster-centroid",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 11,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-073",
+          "pdf_page": 33,
+          "section": "7 Trees, Ensembles and Support Vector Machines",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-051",
+          "pdf_page": 24,
+          "section": "5.1 Splitting the Data",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 13,
+          "keyword_parent_rank": 13
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-table-7.3.1",
+          "pdf_page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "table",
+          "label": "Table 7.3.1",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": null
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "expected_retrieved": [
+          "chunk-text-081"
+        ]
+      }
+    },
+    {
+      "id": "paraphrase-imbalance",
+      "category": "paraphrase",
+      "question": "If almost everything is legitimate, how can a predictor look right most of the time while never finding fraud?",
+      "expected_evidence_ids": [
+        "chunk-content-p26-b008-l01"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-content-p26-b008-l01",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-002",
+          "pdf_page": 2,
+          "section": "Preface",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 9
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-content-p31-b005-l01",
+          "pdf_page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 15
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-094",
+          "pdf_page": 41,
+          "section": "8.5 Specialised Architectures",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-112",
+          "pdf_page": 48,
+          "section": "A.3 Responsible Machine Learning",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-062",
+          "pdf_page": 28,
+          "section": "Chapter 5 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-084",
+          "pdf_page": 37,
+          "section": "Chapter 7 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 3
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-content-p26-b008-l01"
+        ]
+      }
+    },
+    {
+      "id": "figure-loan",
+      "category": "figure",
+      "question": "What decisions and outcomes are shown in the Figure 7.1.1 loan approval tree?",
+      "expected_evidence_ids": [
+        "chunk-figure-7.1.1"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-figure-7.1.1",
+          "pdf_page": 33,
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-074",
+          "pdf_page": 33,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-formula-information-gain",
+          "pdf_page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-028",
+          "pdf_page": 14,
+          "section": "Chapter 2 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-051",
+          "pdf_page": 24,
+          "section": "5.1 Splitting the Data",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-076",
+          "pdf_page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-figure-7.1.2",
+          "pdf_page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.2",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": null
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-figure-7.1.1"
+        ]
+      }
+    },
+    {
+      "id": "figure-step-size",
+      "category": "figure",
+      "question": "Which figure contrasts gradient descent with learning rates of 0.1 and 0.6?",
+      "expected_evidence_ids": [
+        "chunk-figure-2.3.1"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-figure-2.3.1",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "figure",
+          "label": "Figure 2.3.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-formula-gradient-descent-step",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-table-2.3.1",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "table",
+          "label": "Table 2.3.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-026",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-028",
+          "pdf_page": 14,
+          "section": "Chapter 2 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-025",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 12,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-024",
+          "pdf_page": 12,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 11
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-figure-2.3.1"
+        ]
+      }
+    },
+    {
+      "id": "figure-learning-curves",
+      "category": "figure",
+      "question": "What does Figure 5.5.1 say the widening gap between training and validation loss signals?",
+      "expected_evidence_ids": [
+        "chunk-figure-5.5.1"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-figure-5.5.1",
+          "pdf_page": 27,
+          "section": "5.5 Diagnosing Problems",
+          "type": "figure",
+          "label": "Figure 5.5.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-table-5.5.1",
+          "pdf_page": 28,
+          "section": "5.5 Diagnosing Problems",
+          "type": "table",
+          "label": "Table 5.5.1",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-010",
+          "pdf_page": 7,
+          "section": "1.4 Learning and Generalisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-060",
+          "pdf_page": 27,
+          "section": "5.5 Diagnosing Problems",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-formula-regularised-objective",
+          "pdf_page": 12,
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-081",
+          "pdf_page": 35,
+          "section": "7.3 Support Vector Machines",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 9,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-figure-5.2.1",
+          "pdf_page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "figure",
+          "label": "Figure 5.2.1",
+          "semantic_parent_rank": 12,
+          "keyword_parent_rank": 13
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-figure-5.5.1"
+        ]
+      }
+    },
+    {
+      "id": "table-appendix",
+      "category": "table_comparison",
+      "question": "In Table A.1.1, compare the scaling needs and interpretability of a decision tree and a kernel SVM.",
+      "expected_evidence_ids": [
+        "chunk-table-A.1.1"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-table-A.1.1",
+          "pdf_page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-table-7.3.1",
+          "pdf_page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "table",
+          "label": "Table 7.3.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-084",
+          "pdf_page": 37,
+          "section": "Chapter 7 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-082",
+          "pdf_page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-figure-7.3.1",
+          "pdf_page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "figure",
+          "label": "Figure 7.3.1",
+          "semantic_parent_rank": 11,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-066",
+          "pdf_page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 12,
+          "keyword_parent_rank": 11
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-table-5.3.1",
+          "pdf_page": 25,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "table",
+          "label": "Table 5.3.1",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": null
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-table-A.1.1"
+        ]
+      }
+    },
+    {
+      "id": "table-penalties",
+      "category": "table_comparison",
+      "question": "Which penalties are compared for ordinary least squares, ridge and lasso, and which can set weights exactly to zero?",
+      "expected_evidence_ids": [
+        "chunk-table-3.5.1"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-table-3.5.1",
+          "pdf_page": 18,
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-040",
+          "pdf_page": 19,
+          "section": "Chapter 3 Summary",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-038",
+          "pdf_page": 18,
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-formula-ridge-penalty",
+          "pdf_page": 17,
+          "section": "3.5 Regularisation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-formula-lasso-penalty",
+          "pdf_page": 18,
+          "section": "3.5 Regularisation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-037",
+          "pdf_page": 17,
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-041",
+          "pdf_page": 19,
+          "section": "Chapter 3 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 9
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-table-3.5.1"
+        ]
+      }
+    },
+    {
+      "id": "formula-bayes",
+      "category": "formula",
+      "question": "What expression relates the posterior to the likelihood, prior and probability of the evidence?",
+      "expected_evidence_ids": [
+        "chunk-formula-bayes-theorem"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-formula-bayes-theorem",
+          "pdf_page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-021",
+          "pdf_page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-content-p31-b005-l01",
+          "pdf_page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-023",
+          "pdf_page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-068",
+          "pdf_page": 30,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-070",
+          "pdf_page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-027",
+          "pdf_page": 14,
+          "section": "Chapter 2 Summary",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 9,
+          "keyword_parent_rank": 7
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-formula-bayes-theorem"
+        ]
+      }
+    },
+    {
+      "id": "formula-house-example",
+      "category": "formula",
+      "question": "How is the predicted price obtained from floor area and age in the book’s worked house-price model?",
+      "expected_evidence_ids": [
+        "chunk-formula-house-price-model",
+        "chunk-content-p16-b011-l01"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-formula-house-price-model",
+          "pdf_page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-content-p16-b011-l01",
+          "pdf_page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-table-1.2.1",
+          "pdf_page": 6,
+          "section": "1.2 Data, Features and Targets",
+          "type": "table",
+          "label": "Table 1.2.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-content-p40-b009-l01",
+          "pdf_page": 40,
+          "section": "8.3 How Networks Learn",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-041",
+          "pdf_page": 19,
+          "section": "Chapter 3 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-006",
+          "pdf_page": 5,
+          "section": "1.2 Data, Features and Targets",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 12,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-formula-least-squares-plot-fit",
+          "pdf_page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": null
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-formula-house-price-model",
+          "chunk-content-p16-b011-l01"
+        ]
+      }
+    },
+    {
+      "id": "formula-harmonic-mean",
+      "category": "formula",
+      "question": "What is the harmonic mean of precision and recall, and which classification measure uses it?",
+      "expected_evidence_ids": [
+        "chunk-formula-f1-score"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-formula-f1-score",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-table-5.3.2",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "table",
+          "label": "Table 5.3.2",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-056",
+          "pdf_page": 25,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-content-p26-b008-l01",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-formula-recall",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-formula-precision",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-062",
+          "pdf_page": 28,
+          "section": "Chapter 5 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 5
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-formula-f1-score"
+        ]
+      }
+    },
+    {
+      "id": "mixed-shared-number",
+      "category": "mixed",
+      "question": "Compare what Table 5.3.1 and Figure 5.3.1 each show about classification performance.",
+      "expected_evidence_ids": [
+        "chunk-table-5.3.1",
+        "chunk-figure-5.3.1"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-table-5.3.1",
+          "pdf_page": 25,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "table",
+          "label": "Table 5.3.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-figure-5.3.1",
+          "pdf_page": 27,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-table-4.4.1",
+          "pdf_page": 22,
+          "section": "4.4 Generative and Discriminative Approaches",
+          "type": "table",
+          "label": "Table 4.4.1",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-057",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-table-5.3.2",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "table",
+          "label": "Table 5.3.2",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-formula-accuracy",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 14
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-055",
+          "pdf_page": 25,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 12,
+          "keyword_parent_rank": 6
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-table-5.3.1",
+          "chunk-figure-5.3.1"
+        ]
+      }
+    },
+    {
+      "id": "mixed-gradient",
+      "category": "mixed",
+      "question": "How does the gradient descent update rule relate to the two learning rates shown in Figure 2.3.1?",
+      "expected_evidence_ids": [
+        "chunk-figure-2.3.1",
+        "chunk-formula-gradient-descent-step"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-figure-2.3.1",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "figure",
+          "label": "Figure 2.3.1",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-formula-gradient-descent-step",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-026",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-formula-gradient-boosting-update",
+          "pdf_page": 35,
+          "section": "7.2 Ensemble Methods",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-027",
+          "pdf_page": 14,
+          "section": "Chapter 2 Summary",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-table-2.3.1",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "table",
+          "label": "Table 2.3.1",
+          "semantic_parent_rank": 10,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-028",
+          "pdf_page": 14,
+          "section": "Chapter 2 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 10
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-figure-2.3.1",
+          "chunk-formula-gradient-descent-step"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-entropy",
+      "category": "text",
+      "question": "What value does the chapter give for entropy in bits when classes are evenly split, and when a group is pure?",
+      "expected_answer": "One bit for an evenly split binary group; zero for a pure group. The sentence crosses PDF pages 33–34.",
+      "expected_evidence_ids": [
+        "chunk-text-075"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-075",
+          "pdf_page": 33,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-figure-7.1.2",
+          "pdf_page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.2",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-076",
+          "pdf_page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-072",
+          "pdf_page": 32,
+          "section": "Chapter 6 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-formula-gini-impurity",
+          "pdf_page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-028",
+          "pdf_page": 14,
+          "section": "Chapter 2 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-content-p22-b003-l01",
+          "pdf_page": 22,
+          "section": "4.3 More Than Two Classes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": null
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-text-075"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-odds",
+      "category": "formula",
+      "question": "A fitted loan classifier changes a log-odds coefficient by one unit of a feature. How does a coefficient translate into a multiplicative change in the odds?",
+      "expected_answer": "The odds multiplier is exp(coefficient), as in the worked credit example on PDF page 21.",
+      "expected_evidence_ids": [
+        "chunk-formula-logistic-odds-multiplier"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-formula-logistic-odds-multiplier",
+          "pdf_page": 21,
+          "section": "4.2 Training a Classifier",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-content-p21-b029-l01",
+          "pdf_page": 21,
+          "section": "4.2 Training a Classifier",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-044",
+          "pdf_page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-formula-log-odds",
+          "pdf_page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-048",
+          "pdf_page": 23,
+          "section": "Chapter 4 Summary",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-formula-odds",
+          "pdf_page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-formula-linear-single-feature",
+          "pdf_page": 15,
+          "section": "3.1 The Linear Model",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 9,
+          "keyword_parent_rank": 5
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-formula-logistic-odds-multiplier"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-flatness",
+      "category": "text",
+      "question": "How does the book distinguish a local minimum from the smallest possible objective value over all parameters?",
+      "expected_answer": "A global minimum is lowest over all settings; a local minimum is lower than nearby settings but not necessarily lowest everywhere (PDF 13).",
+      "expected_evidence_ids": [
+        "chunk-text-025"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-025",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-024",
+          "pdf_page": 12,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-formula-regularised-objective",
+          "pdf_page": 12,
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 10
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-014",
+          "pdf_page": 8,
+          "section": "1.6 Parameters and Hyperparameters",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 13
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-formula-gradient-descent-step",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 15
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-figure-2.3.1",
+          "pdf_page": 13,
+          "section": "2.3 Optimisation",
+          "type": "figure",
+          "label": "Figure 2.3.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-022",
+          "pdf_page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 3
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-text-025"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-error-difference",
+      "category": "formula",
+      "question": "By how much did an estimate undershoot the observed target if the observed value was 14 and the prediction was 11? Express this as a residual.",
+      "expected_answer": "Residual = actual minus predicted = +3 (formula PDF 15).",
+      "expected_evidence_ids": [
+        "chunk-formula-regression-residual"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-formula-regression-residual",
+          "pdf_page": 15,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-formula-house-price-model",
+          "pdf_page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-formula-mean-squared-error",
+          "pdf_page": 15,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-032",
+          "pdf_page": 15,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-content-p16-b011-l01",
+          "pdf_page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 11
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-formula-linear-single-feature",
+          "pdf_page": 15,
+          "section": "3.1 The Linear Model",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 13,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-030",
+          "pdf_page": 15,
+          "section": "3.1 The Linear Model",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 10,
+          "keyword_parent_rank": 9
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-formula-regression-residual"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-rmse",
+      "category": "formula",
+      "question": "What error measure takes the square root after averaging the squared errors and why are its units comparable with the target?",
+      "expected_answer": "RMSE reverses the squaring in MSE, giving the original target units (PDF 18).",
+      "expected_evidence_ids": [
+        "chunk-formula-root-mean-squared-error"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-formula-root-mean-squared-error",
+          "pdf_page": 18,
+          "section": "3.6 Measuring Regression Quality",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-039",
+          "pdf_page": 18,
+          "section": "3.6 Measuring Regression Quality",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-formula-coefficient-of-determination",
+          "pdf_page": 19,
+          "section": "3.6 Measuring Regression Quality",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-formula-standard-deviation",
+          "pdf_page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-032",
+          "pdf_page": 15,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-formula-mean-squared-error",
+          "pdf_page": 15,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-formula-mean-absolute-error",
+          "pdf_page": 18,
+          "section": "3.6 Measuring Regression Quality",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 14
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-formula-root-mean-squared-error"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-one-hot",
+      "category": "text",
+      "question": "Why does encoding categories as separate indicator columns avoid treating label numbers as an ordering?",
+      "expected_answer": "Categorical values need indicators rather than an arbitrary numerical order; the book describes one-hot encoding on PDF 6.",
+      "expected_evidence_ids": [
+        "chunk-text-007"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-007",
+          "pdf_page": 6,
+          "section": "1.2 Data, Features and Targets",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-018",
+          "pdf_page": 10,
+          "section": "2.1 Representing Data",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 9,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-006",
+          "pdf_page": 5,
+          "section": "1.2 Data, Features and Targets",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 10,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-table-5.3.1",
+          "pdf_page": 25,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "table",
+          "label": "Table 5.3.1",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-109",
+          "pdf_page": 46,
+          "section": "Chapter 9 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-formula-hamming-distance",
+          "pdf_page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-042",
+          "pdf_page": 20,
+          "section": "4 Linear Models for Classification",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": null
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-text-007"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-mean-location",
+      "category": "formula",
+      "question": "After regrouping points around their nearest centres, which quantity do I recompute to reposition each centre?",
+      "expected_answer": "Replace each centroid with the coordinate-wise mean of assigned points (PDF 43).",
+      "expected_evidence_ids": [
+        "chunk-formula-cluster-centroid"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-table-1.2.1",
+          "pdf_page": 6,
+          "section": "1.2 Data, Features and Targets",
+          "type": "table",
+          "label": "Table 1.2.1",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-099",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-formula-cluster-centroid",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 12
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-100",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-formula-within-cluster-sum-of-squares",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 14
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-065",
+          "pdf_page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 13,
+          "keyword_parent_rank": 10
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-022",
+          "pdf_page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 1
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "expected_retrieved": [
+          "chunk-formula-cluster-centroid"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-table-network",
+      "category": "table",
+      "question": "Which activation does the table associate with the output of a yes/no model, and which is the standard default for hidden layers?",
+      "expected_answer": "The activation table on PDF 40 lists sigmoid for binary output and ReLU for hidden layers.",
+      "expected_evidence_ids": [
+        "chunk-table-8.2.1"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-089",
+          "pdf_page": 39,
+          "section": "8.2 Activation Functions",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-table-8.2.1",
+          "pdf_page": 40,
+          "section": "8.2 Activation Functions",
+          "type": "table",
+          "label": "Table 8.2.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-figure-8.1.1",
+          "pdf_page": 39,
+          "section": "8.1 From Neurons to Networks",
+          "type": "figure",
+          "label": "Figure 8.1.1",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-087",
+          "pdf_page": 38,
+          "section": "8.1 From Neurons to Networks",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 9,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-097",
+          "pdf_page": 42,
+          "section": "Chapter 8 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 12,
+          "keyword_parent_rank": 10
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-096",
+          "pdf_page": 41,
+          "section": "Chapter 8 Summary",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 14,
+          "keyword_parent_rank": 13
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-figure-8.2.1",
+          "pdf_page": 39,
+          "section": "8.2 Activation Functions",
+          "type": "figure",
+          "label": "Figure 8.2.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": null
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "expected_retrieved": [
+          "chunk-table-8.2.1"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-pca-components",
+      "category": "formula",
+      "question": "What fraction expresses how much of the total variability is captured by one principal component?",
+      "expected_answer": "Variance along the component divided by total variance (PDF 45).",
+      "expected_evidence_ids": [
+        "chunk-formula-explained-variance-ratio"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-formula-explained-variance-ratio",
+          "pdf_page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-104",
+          "pdf_page": 44,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-105",
+          "pdf_page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-formula-accuracy",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 9,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-content-p45-b025-l01",
+          "pdf_page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-figure-9.3.1",
+          "pdf_page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "figure",
+          "label": "Figure 9.3.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 11
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-019",
+          "pdf_page": 10,
+          "section": "2.1 Representing Data",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 11,
+          "keyword_parent_rank": 7
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-formula-explained-variance-ratio"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-separate",
+      "category": "mixed",
+      "question": "Compare the number of clusters pictured in Figure 9.1.1 with the main k-means choice stated in Table 9.3.1, and say whether the table gives hard assignments or membership probabilities.",
+      "expected_answer": "The figure depicts three clusters; the table says the main choice is the number of clusters and k-means returns one cluster per example.",
+      "expected_evidence_ids": [
+        "chunk-figure-9.1.1",
+        "chunk-table-9.3.1"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-figure-9.1.1",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "figure",
+          "label": "Figure 9.1.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-table-9.3.1",
+          "pdf_page": 46,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "table",
+          "label": "Table 9.3.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-099",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-formula-within-cluster-sum-of-squares",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-100",
+          "pdf_page": 43,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-102",
+          "pdf_page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 13,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-108",
+          "pdf_page": 46,
+          "section": "Chapter 9 Summary",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 10
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-figure-9.1.1",
+          "chunk-table-9.3.1"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-loocv",
+      "category": "text",
+      "question": "What is the limiting case of cross-validation with a single example in each held-out fold? How many training fits are needed?",
+      "expected_answer": "Leave-one-out: as many fits as examples (PDF 25).",
+      "expected_evidence_ids": [
+        "chunk-text-054"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-053",
+          "pdf_page": 24,
+          "section": "5.2 Cross-Validation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-054",
+          "pdf_page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-formula-cross-validation-mean",
+          "pdf_page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-091",
+          "pdf_page": 40,
+          "section": "8.3 How Networks Learn",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 15,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-081",
+          "pdf_page": 35,
+          "section": "7.3 Support Vector Machines",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 10,
+          "keyword_parent_rank": 13
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-figure-5.2.1",
+          "pdf_page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "figure",
+          "label": "Figure 5.2.1",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": null
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-084",
+          "pdf_page": 37,
+          "section": "Chapter 7 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 4
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "expected_retrieved": [
+          "chunk-text-054"
+        ]
+      }
+    },
+    {
+      "id": "dev-evidence-bayes-independence",
+      "category": "text",
+      "question": "Why might correlated words make Naïve Bayes probabilities too confident even when the model ranks examples well?",
+      "expected_answer": "It treats correlated clues as independent, giving poor calibration and overconfidence (PDF 31).",
+      "expected_evidence_ids": [
+        "chunk-text-070"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-text-070",
+          "pdf_page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-table-6.2.1",
+          "pdf_page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "table",
+          "label": "Table 6.2.1",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-072",
+          "pdf_page": 32,
+          "section": "Chapter 6 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-069",
+          "pdf_page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 8,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-text-068",
+          "pdf_page": 30,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 11
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-063",
+          "pdf_page": 29,
+          "section": "6 Nearest Neighbours and Naïve Bayes",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 9
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-028",
+          "pdf_page": 14,
+          "section": "Chapter 2 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 2
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-text-070"
+        ]
+      }
+    },
+    {
+      "id": "dev-figure-roc-legend",
+      "category": "figure",
+      "question": "Read the legend of Figure 5.3.1: what AUC does it print for each of the two models and what is k for k-NN?",
+      "expected_answer": "Logistic regression has AUC 0.86; k-NN with k=15 has AUC 0.95 (PDF 27).",
+      "expected_evidence_ids": [
+        "chunk-figure-5.3.1"
+      ],
+      "expected_fragments": [
+        "Logistic regression (AUC=0.86)",
+        "k-NN (k=15) (AUC=0.95)"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-figure-5.3.1",
+          "pdf_page": 27,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1",
+          "semantic_parent_rank": 10,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-065",
+          "pdf_page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-figure-6.1.1",
+          "pdf_page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "figure",
+          "label": "Figure 6.1.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 9
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-text-072",
+          "pdf_page": 32,
+          "section": "Chapter 6 Exercises",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 7,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-formula-cross-validation-mean",
+          "pdf_page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-064",
+          "pdf_page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 9,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-057",
+          "pdf_page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 13,
+          "keyword_parent_rank": 2
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-figure-5.3.1"
+        ]
+      },
+      "visual_coverage": {
+        "complete": false,
+        "missing_fragments": [
+          "Logistic regression (AUC=0.86)",
+          "k-NN (k=15) (AUC=0.95)"
+        ],
+        "retrieved_scopes": [
+          "caption_only"
+        ]
+      }
+    },
+    {
+      "id": "dev-figure-gaussian-legend",
+      "category": "figure",
+      "question": "Which mean and standard deviation pairs are printed in the left legend of Figure 2.2.1, and what correlation is printed on the right?",
+      "expected_answer": "The mean/standard-deviation pairs are (0, 1), (0, 2), and (2, 0.7); the right panel prints rho = 0.7 (PDF 12).",
+      "expected_evidence_ids": [
+        "chunk-figure-2.2.1"
+      ],
+      "expected_fragments": [
+        "μ = 0, σ = 1",
+        "μ = 0, σ = 2",
+        "μ = 2, σ = 0.7",
+        "ρ = 0.7"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-figure-2.2.1",
+          "pdf_page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "figure",
+          "label": "Figure 2.2.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-figure-9.3.1",
+          "pdf_page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "figure",
+          "label": "Figure 9.3.1",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 6
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-text-022",
+          "pdf_page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-formula-standard-deviation",
+          "pdf_page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-formula-mean-squared-deviation",
+          "pdf_page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 9
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-105",
+          "pdf_page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 11,
+          "keyword_parent_rank": 8
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-text-023",
+          "pdf_page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 1
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-figure-2.2.1"
+        ]
+      },
+      "visual_coverage": {
+        "complete": false,
+        "missing_fragments": [
+          "μ = 0, σ = 1",
+          "μ = 0, σ = 2",
+          "μ = 2, σ = 0.7",
+          "ρ = 0.7"
+        ],
+        "retrieved_scopes": [
+          "caption_only"
+        ]
+      }
+    },
+    {
+      "id": "dev-figure-activation-lines",
+      "category": "figure",
+      "question": "In Figure 8.2.1, which activation is a dashed line, and how does it differ from the solid ReLU line for negative inputs?",
+      "expected_answer": "Leaky ReLU is dashed purple and slopes below zero for negative inputs; solid green ReLU stays at zero there (PDF 39).",
+      "expected_evidence_ids": [
+        "chunk-figure-8.2.1"
+      ],
+      "expected_fragments": [
+        "purple dashed",
+        "ReLU stays at zero for negative inputs"
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "evidence_id": "chunk-figure-8.2.1",
+          "pdf_page": 39,
+          "section": "8.2 Activation Functions",
+          "type": "figure",
+          "label": "Figure 8.2.1",
+          "semantic_parent_rank": 2,
+          "keyword_parent_rank": 2
+        },
+        {
+          "rank": 2,
+          "evidence_id": "chunk-text-089",
+          "pdf_page": 39,
+          "section": "8.2 Activation Functions",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": 4,
+          "keyword_parent_rank": 1
+        },
+        {
+          "rank": 3,
+          "evidence_id": "chunk-formula-relu",
+          "pdf_page": 39,
+          "section": "8.2 Activation Functions",
+          "type": "formula",
+          "label": "",
+          "semantic_parent_rank": 1,
+          "keyword_parent_rank": 5
+        },
+        {
+          "rank": 4,
+          "evidence_id": "chunk-table-8.2.1",
+          "pdf_page": 40,
+          "section": "8.2 Activation Functions",
+          "type": "table",
+          "label": "Table 8.2.1",
+          "semantic_parent_rank": 3,
+          "keyword_parent_rank": 3
+        },
+        {
+          "rank": 5,
+          "evidence_id": "chunk-figure-5.5.1",
+          "pdf_page": 27,
+          "section": "5.5 Diagnosing Problems",
+          "type": "figure",
+          "label": "Figure 5.5.1",
+          "semantic_parent_rank": 6,
+          "keyword_parent_rank": 7
+        },
+        {
+          "rank": 6,
+          "evidence_id": "chunk-text-086",
+          "pdf_page": 38,
+          "section": "8.1 From Neurons to Networks",
+          "type": "text",
+          "label": "",
+          "semantic_parent_rank": null,
+          "keyword_parent_rank": 4
+        },
+        {
+          "rank": 7,
+          "evidence_id": "chunk-figure-3.3.1",
+          "pdf_page": 17,
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "figure",
+          "label": "Figure 3.3.1",
+          "semantic_parent_rank": 5,
+          "keyword_parent_rank": null
+        }
+      ],
+      "retrieval": {
+        "any_expected_in_top_k": true,
+        "all_expected_in_top_k": true,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "expected_retrieved": [
+          "chunk-figure-8.2.1"
+        ]
+      },
+      "visual_coverage": {
+        "complete": false,
+        "missing_fragments": [
+          "purple dashed",
+          "ReLU stays at zero for negative inputs"
+        ],
+        "retrieved_scopes": [
+          "caption_only"
+        ]
+      }
+    }
+  ]
+}

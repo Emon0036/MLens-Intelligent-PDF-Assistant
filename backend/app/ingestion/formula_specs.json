@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "dot-product",
+    "title": "Vector dot product",
+    "origin": "derived_from_text",
+    "source_id": "content-p10-b008-l01",
+    "anchor": "multiplying their corresponding entries and adding the results",
+    "expression": "sum(left * right)",
+    "variables": {
+      "left": {
+        "kind": "vector",
+        "description": "First vector",
+        "unit": "dimensionless"
+      },
+      "right": {
+        "kind": "vector",
+        "description": "Second vector",
+        "unit": "dimensionless"
+      }
+    },
+    "output_unit": "product of input units",
+    "constraints": [
+      "Vectors must have the same length; multiplication inside sum is elementwise."
+    ]
+  },
+  {
+    "id": "bayes-theorem",
+    "title": "Bayes’ theorem",
+    "origin": "printed_equation",
+    "source_id": "content-p11-b007-l01",
+    "anchor": "P(hypothesis | evidence) = (P(evidence | hypothesis) × P(hypothesis)) / (P(evidence)).",
+    "expression": "likelihood * prior / evidence_probability",
+    "variables": {
+      "likelihood": {
+        "kind": "probability",
+        "description": "Probability of the evidence given the hypothesis",
+        "unit": "probability (0–1)"
+      },
+      "prior": {
+        "kind": "probability",
+        "description": "Probability of the hypothesis before observing evidence",
+        "unit": "probability (0–1)"
+      },
+      "evidence_probability": {
+        "kind": "probability",
+        "description": "Marginal probability of the observed evidence",
+        "unit": "probability (0–1)"
+      }
+    },
+    "output_unit": "posterior probability",
+    "constraints": [
+      "evidence_probability must be positive."
+    ],
+    "worked_example_ids": [
+      "content-p11-b009-l01",
+      "content-p31-b005-l01"
+    ]
+  },
+  {
+    "id": "discrete-expectation",
+    "title": "Expected value of a discrete random variable",
+    "origin": "derived_from_text",
+    "source_id": "content-p11-b011-l01",
+    "anchor": "with each possible value weighted by its probability",
+    "expression": "dot(values, probabilities)",
+    "variables": {
+      "values": {
+        "kind": "vector",
+        "description": "Possible outcomes",
+        "unit": "outcome units"
+      },
+      "probabilities": {
+        "kind": "vector",
+        "description": "Corresponding probabilities that sum to one",
+        "unit": "probabilities"
+      }
+    },
+    "output_unit": "outcome units"
+  },
+  {
+    "id": "mean-squared-deviation",
+    "title": "Variance as mean squared deviation",
+    "origin": "derived_from_text",
+    "source_id": "content-p11-b012-l01",
+    "anchor": "the average squared distance from the mean",
+    "expression": "mean((values - mean(values)) ** 2)",
+    "variables": {
+      "values": {
+        "kind": "vector",
+        "description": "Values being averaged",
+        "unit": "outcome units"
+      }
+    },
+    "output_unit": "outcome units squared",
+    "constraints": [
+      "Use the mean squared deviation in the book’s definition, not a sample-size correction."
+    ]
+  },
+  {
+    "id": "standard-deviation",
+    "title": "Standard deviation from variance",
+    "origin": "derived_from_text",
+    "source_id": "content-p11-b012-l01",
+    "anchor": "The standard deviation is the square root of the variance",
+    "expression": "sqrt(variance)",
+    "variables": {
+      "variance": {
+        "kind": "scalar",
+        "description": "Nonnegative variance",
+        "unit": "outcome units squared"
+      }
+    },
+    "output_unit": "outcome units"
+  },
+  {
+    "id": "gradient-descent-step",
+    "title": "Gradient descent weight update",
+    "origin": "printed_equation",
+    "source_id": "content-p13-b003-l01",
+    "anchor": "new weights = old weights −learning rate × gradient.",
+    "expression": "old_weights - learning_rate * gradient",
+    "variables": {
+      "old_weights": {
+        "kind": "vector",
+        "description": "Current weights",
+        "unit": "weight units"
+      },
+      "learning_rate": {
+        "kind": "scalar",
+        "description": "Step size",
+        "unit": "dimensionless"
+      },
+      "gradient": {
+        "kind": "vector",
+        "description": "Gradient at the current weights, in corresponding coordinate order",
+        "unit": "objective gradient units"
+      }
+    },
+    "output_unit": "weight units",
+    "context_ids": [
+      "content-p13-b004-l01"
+    ],
+    "constraints": [
+      "The weight and gradient vectors must have matching dimensions."
+    ]
+  },
+  {
+    "id": "regularised-objective",
+    "title": "Training objective with a penalty",
+    "origin": "derived_from_text",
+    "source_id": "content-p12-b026-l01",
+    "anchor": "usually the average loss over the training data, sometimes plus a penalty for complexity",
+    "expression": "mean(losses) + penalty",
+    "variables": {
+      "losses": {
+        "kind": "vector",
+        "description": "Per-example training losses",
+        "unit": "loss units"
+      },
+      "penalty": {
+        "kind": "scalar",
+        "description": "Already weighted complexity penalty",
+        "unit": "loss units"
+      }
+    },
+    "output_unit": "loss units"
+  },
+  {
+    "id": "linear-single-feature",
+    "title": "Linear prediction with one feature",
+    "origin": "printed_equation",
+    "source_id": "content-p15-b006-l01",
+    "anchor": "predicted value = intercept + weight × feature.",
+    "expression": "intercept + weight * feature",
+    "variables": {
+      "intercept": {
+        "kind": "scalar",
+        "description": "Prediction at zero feature value",
+        "unit": "target units"
+      },
+      "weight": {
+        "kind": "scalar",
+        "description": "Change per feature unit",
+        "unit": "target units per feature unit"
+      },
+      "feature": {
+        "kind": "scalar",
+        "description": "Observed feature value",
+        "unit": "feature units"
+      }
+    },
+    "output_unit": "target units",
+    "context_ids": [
+      "content-p15-b004-l01"
+    ]
+  },
+  {
+    "id": "linear-multiple-features",
+    "title": "Linear prediction with several features",
+    "origin": "derived_from_text",
+    "source_id": "content-p15-b003-l01",
+    "anchor": "the products are added together, and a fixed intercept is added to the total",
+    "expression": "intercept + dot(weights, features)",
+    "variables": {
+      "intercept": {
+        "kind": "scalar",
+        "description": "Prediction with zero-valued features",
+        "unit": "target units"
+      },
+      "weights": {
+        "kind": "vector",
+        "description": "Learned weights, in matching feature order",
+        "unit": "target units per feature unit"
+      },
+      "features": {
+        "kind": "vector",
+        "description": "Feature values",
+        "unit": "respective feature units"
+      }
+    },
+    "output_unit": "target units",
+    "worked_example_ids": [
+      "content-p16-b011-l01"
+    ]
+  },
+  {
+    "id": "regression-residual",
+    "title": "Regression residual",
+    "origin": "derived_from_text",
+    "source_id": "content-p15-b009-l01",
+    "anchor": "the difference between its true target and the model’s prediction",
+    "expression": "actual - predicted",
+    "variables": {
+      "actual": {
+        "kind": "scalar",
+        "description": "True observed target",
+        "unit": "target units"
+      },
+      "predicted": {
+        "kind": "scalar",
+        "description": "Model prediction",
+        "unit": "target units"
+      }
+    },
+    "output_unit": "target units",
+    "worked_example_ids": [
+      "content-p16-b011-l01",
+      "content-p40-b009-l01"
+    ]
+  },
+  {
+    "id": "mean-squared-error",
+    "title": "Mean squared error (MSE)",
+    "origin": "derived_from_text",
+    "source_id": "content-p15-b010-l01",
+    "anchor": "the average of the squared residuals over a dataset",
+    "expression": "mean(residuals ** 2)",
+    "variables": {
+      "residuals": {
+        "kind": "vector",
+        "description": "Actual-minus-predicted differences",
+        "unit": "target units"
+      }
+    },
+    "output_unit": "target units squared",
+    "context_ids": [
+      "content-p15-b009-l01"
+    ]
+  },
+  {
+    "id": "least-squares-plot-fit",
+    "title": "Printed least-squares line in Figure 3.2.1",
+    "origin": "printed_equation",
+    "source_id": "figure-3.2.1",
+    "anchor": "Fit: ̂y = 1.91x + 3.43",
+    "expression": "1.91 * feature + 3.43",
+    "variables": {
+      "feature": {
+        "kind": "scalar",
+        "description": "The horizontal Feature x value in this figure",
+        "unit": "figure feature units"
+      }
+    },
+    "output_unit": "figure target units",
+    "printed_display": "Fit: ŷ = 1.91x + 3.43",
+    "context_ids": [
+      "content-p15-b011-l01"
+    ],
+    "constraints": [
+      "These coefficients belong to the plotted line, not the separate house-price example."
+    ]
+  },
+  {
+    "id": "house-price-model",
+    "title": "Textbook house-price model",
+    "origin": "derived_from_text",
+    "source_id": "content-p16-b011-l01",
+    "anchor": "and a weight of −1.5 on age in years",
+    "expression": "40 + 2.1 * area - 1.5 * age",
+    "variables": {
+      "area": {
+        "kind": "scalar",
+        "description": "Floor area",
+        "unit": "m²"
+      },
+      "age": {
+        "kind": "scalar",
+        "description": "Age of the house",
+        "unit": "years"
+      }
+    },
+    "output_unit": "thousand dollars",
+    "context_ids": [
+      "content-p15-b009-l01"
+    ],
+    "worked_example_ids": [
+      "content-p16-b011-l01"
+    ],
+    "constraints": [
+      "The intercept is 40 thousand dollars; slopes are +2.1 thousand dollars per m² and −1.5 thousand dollars per year."
+    ]
+  },
+  {
+    "id": "ridge-penalty",
+    "title": "Ridge squared-weight penalty",
+    "origin": "derived_from_text",
+    "source_id": "content-p17-b019-l01",
+    "anchor": "a penalty proportional to the sum of the squared weights",
+    "expression": "strength * sum(weights ** 2)",
+    "variables": {
+      "strength": {
+        "kind": "scalar",
+        "description": "Regularisation strength",
+        "unit": "dimensionless"
+      },
+      "weights": {
+        "kind": "vector",
+        "description": "Weights being penalised",
+        "unit": "weight units"
+      }
+    },
+    "output_unit": "penalty units",
+    "context_ids": [
+      "content-p18-b015-l01"
+    ],
+    "constraints": [
+      "Use the weights the stated penalty applies to; do not assume an intercept is included."
+    ]
+  },
+  {
+    "id": "lasso-penalty",
+    "title": "Lasso absolute-weight penalty",
+    "origin": "derived_from_text",
+    "source_id": "content-p18-b014-l01",
+    "anchor": "a penalty proportional to the sum of the absolute values of the weights",
+    "expression": "strength * sum(abs(weights))",
+    "variables": {
+      "strength": {
+        "kind": "scalar",
+        "description": "Regularisation strength",
+        "unit": "dimensionless"
+      },
+      "weights": {
+        "kind": "vector",
+        "description": "Weights being penalised",
+        "unit": "weight units"
+      }
+    },
+    "output_unit": "penalty units",
+    "context_ids": [
+      "content-p18-b015-l01"
+    ]
+  },
+  {
+    "id": "standardisation",
+    "title": "Feature standardisation",
+    "origin": "derived_from_text",
+    "source_id": "content-p18-b019-l01",
+    "anchor": "it has an average of zero and a standard deviation of one",
+    "expression": "(value - training_mean) / training_standard_deviation",
+    "variables": {
+      "value": {
+        "kind": "scalar",
+        "description": "Original feature value",
+        "unit": "feature units"
+      },
+      "training_mean": {
+        "kind": "scalar",
+        "description": "Mean learned from the training feature",
+        "unit": "feature units"
+      },
+      "training_standard_deviation": {
+        "kind": "scalar",
+        "description": "Standard deviation learned from the training feature",
+        "unit": "feature units"
+      }
+    },
+    "output_unit": "dimensionless",
+    "context_ids": [
+      "content-p24-b008-l01"
+    ],
+    "constraints": [
+      "Use training statistics and a positive standard deviation."
+    ]
+  },
+  {
+    "id": "root-mean-squared-error",
+    "title": "Root mean squared error (RMSE)",
+    "origin": "derived_from_text",
+    "source_id": "content-p18-b022-l01",
+    "anchor": "is the square root of the MSE",
+    "expression": "sqrt(mse)",
+    "variables": {
+      "mse": {
+        "kind": "scalar",
+        "description": "Mean squared error",
+        "unit": "target units squared"
+      }
+    },
+    "output_unit": "target units"
+  },
+  {
+    "id": "mean-absolute-error",
+    "title": "Mean absolute error (MAE)",
+    "origin": "derived_from_text",
+    "source_id": "content-p18-b022-l01",
+    "anchor": "the average size of the residuals ignoring their sign",
+    "expression": "mean(abs(residuals))",
+    "variables": {
+      "residuals": {
+        "kind": "vector",
+        "description": "Actual-minus-predicted differences",
+        "unit": "target units"
+      }
+    },
+    "output_unit": "target units"
+  },
+  {
+    "id": "coefficient-of-determination",
+    "title": "Coefficient of determination (R²)",
+    "origin": "derived_from_text",
+    "source_id": "content-p19-b001-l01",
+    "anchor": "0 means the model does no better than always predicting the average",
+    "expression": "1 - sum(residuals ** 2) / sum((targets - mean(targets)) ** 2)",
+    "variables": {
+      "residuals": {
+        "kind": "vector",
+        "description": "Actual-minus-predicted differences",
+        "unit": "target units"
+      },
+      "targets": {
+        "kind": "vector",
+        "description": "Actual targets for the same examples",
+        "unit": "target units"
+      }
+    },
+    "output_unit": "dimensionless",
+    "context_ids": [
+      "content-p15-b010-l01"
+    ],
+    "constraints": [
+      "The target mean is the constant baseline. Targets and residuals must align; target variation must be nonzero."
+    ]
+  },
+  {
+    "id": "sigmoid",
+    "title": "Sigmoid probability",
+    "origin": "printed_equation",
+    "source_id": "content-p20-b007-l02",
+    "anchor": "sigmoid(z) = (1) / (1 + e^(−z)).",
+    "expression": "1 / (1 + exp(-score))",
+    "variables": {
+      "score": {
+        "kind": "scalar",
+        "description": "Real-valued weighted score z",
+        "unit": "dimensionless"
+      }
+    },
+    "output_unit": "probability"
+  },
+  {
+    "id": "odds",
+    "title": "Odds from an event probability",
+    "origin": "derived_from_text",
+    "source_id": "content-p20-b008-l01",
+    "anchor": "its probability divided by the probability that it does not happen",
+    "expression": "probability / (1 - probability)",
+    "variables": {
+      "probability": {
+        "kind": "probability",
+        "description": "Probability of the event",
+        "unit": "probability (0–1)"
+      }
+    },
+    "output_unit": "odds",
+    "constraints": [
+      "The probability must be less than one for finite odds."
+    ],
+    "worked_example_ids": [
+      "content-p21-b029-l01"
+    ]
+  },
+  {
+    "id": "log-odds",
+    "title": "Natural logarithm of odds",
+    "origin": "derived_from_text",
+    "source_id": "content-p20-b008-l01",
+    "anchor": "The log-odds is the natural logarithm of the odds",
+    "expression": "log(odds)",
+    "variables": {
+      "odds": {
+        "kind": "scalar",
+        "description": "Positive event odds",
+        "unit": "odds"
+      }
+    },
+    "output_unit": "log-odds",
+    "worked_example_ids": [
+      "content-p21-b029-l01"
+    ]
+  },
+  {
+    "id": "logistic-odds-multiplier",
+    "title": "Odds multiplier from a logistic weight",
+    "origin": "derived_from_text",
+    "source_id": "content-p21-b029-l01",
+    "anchor": "adds its weight to the log-odds",
+    "expression": "exp(weight * feature_change)",
+    "variables": {
+      "weight": {
+        "kind": "scalar",
+        "description": "Change in log-odds per feature unit",
+        "unit": "log-odds per feature unit"
+      },
+      "feature_change": {
+        "kind": "scalar",
+        "description": "Change to this feature, holding the others fixed",
+        "unit": "feature units"
+      }
+    },
+    "output_unit": "odds multiplier",
+    "context_ids": [
+      "content-p20-b008-l01"
+    ],
+    "worked_example_ids": [
+      "content-p21-b029-l01"
+    ]
+  },
+  {
+    "id": "cross-validation-mean",
+    "title": "Five-fold cross-validation score",
+    "origin": "printed_equation",
+    "source_id": "figure-5.2.1",
+    "anchor": "Cross-validation score = average of the five scores",
+    "expression": "mean(fold_scores)",
+    "variables": {
+      "fold_scores": {
+        "kind": "vector",
+        "description": "Held-out validation scores, one per fold",
+        "unit": "metric units"
+      }
+    },
+    "output_unit": "metric units",
+    "context_ids": [
+      "content-p24-b010-l01"
+    ],
+    "constraints": [
+      "The figure shows five scores. Its accompanying definition averages k scores for k folds."
+    ]
+  },
+  {
+    "id": "accuracy",
+    "title": "Classification accuracy",
+    "origin": "printed_equation",
+    "source_id": "table-5.3.2",
+    "anchor": "(TP + TN) / all",
+    "expression": "(tp + tn) / total",
+    "variables": {
+      "tp": {
+        "kind": "count",
+        "description": "True positives",
+        "unit": "examples"
+      },
+      "tn": {
+        "kind": "count",
+        "description": "True negatives",
+        "unit": "examples"
+      },
+      "total": {
+        "kind": "count",
+        "description": "All evaluated examples: TP, TN, FP and FN together",
+        "unit": "examples"
+      }
+    },
+    "output_unit": "fraction",
+    "table_row": 1,
+    "context_ids": [
+      "content-p25-b019-l01"
+    ],
+    "worked_example_ids": [
+      "content-p26-b008-l01"
+    ],
+    "constraints": [
+      "total must be positive."
+    ]
+  },
+  {
+    "id": "precision",
+    "title": "Classification precision",
+    "origin": "printed_equation",
+    "source_id": "table-5.3.2",
+    "anchor": "TP / (TP + FP)",
+    "expression": "tp / (tp + fp)",
+    "variables": {
+      "tp": {
+        "kind": "count",
+        "description": "True positives",
+        "unit": "examples"
+      },
+      "fp": {
+        "kind": "count",
+        "description": "False positives",
+        "unit": "examples"
+      }
+    },
+    "output_unit": "fraction",
+    "table_row": 2,
+    "context_ids": [
+      "content-p26-b001-l01"
+    ],
+    "worked_example_ids": [
+      "content-p26-b008-l01"
+    ],
+    "constraints": [
+      "The predicted-positive count must be positive."
+    ]
+  },
+  {
+    "id": "recall",
+    "title": "Classification recall (sensitivity; true positive rate)",
+    "origin": "printed_equation",
+    "source_id": "table-5.3.2",
+    "anchor": "TP / (TP + FN)",
+    "expression": "tp / (tp + fn)",
+    "variables": {
+      "tp": {
+        "kind": "count",
+        "description": "True positives",
+        "unit": "examples"
+      },
+      "fn": {
+        "kind": "count",
+        "description": "False negatives",
+        "unit": "examples"
+      }
+    },
+    "output_unit": "fraction",
+    "table_row": 3,
+    "context_ids": [
+      "content-p26-b002-l01"
+    ],
+    "worked_example_ids": [
+      "content-p26-b008-l01"
+    ],
+    "constraints": [
+      "The actual-positive count must be positive."
+    ]
+  },
+  {
+    "id": "specificity",
+    "title": "Classification specificity",
+    "origin": "printed_equation",
+    "source_id": "table-5.3.2",
+    "anchor": "TN / (TN + FP)",
+    "expression": "tn / (tn + fp)",
+    "variables": {
+      "tn": {
+        "kind": "count",
+        "description": "True negatives",
+        "unit": "examples"
+      },
+      "fp": {
+        "kind": "count",
+        "description": "False positives",
+        "unit": "examples"
+      }
+    },
+    "output_unit": "fraction",
+    "table_row": 4,
+    "context_ids": [
+      "content-p26-b003-l01"
+    ],
+    "constraints": [
+      "The actual-negative count must be positive."
+    ]
+  },
+  {
+    "id": "f1-score",
+    "title": "F1 score (harmonic mean)",
+    "origin": "derived_from_text",
+    "source_id": "content-p26-b004-l01",
+    "anchor": "using their harmonic mean",
+    "expression": "2 * precision * recall / (precision + recall)",
+    "variables": {
+      "precision": {
+        "kind": "probability",
+        "description": "Precision as a fraction",
+        "unit": "probability (0–1)"
+      },
+      "recall": {
+        "kind": "probability",
+        "description": "Recall as a fraction",
+        "unit": "probability (0–1)"
+      }
+    },
+    "output_unit": "fraction",
+    "worked_example_ids": [
+      "content-p26-b008-l01"
+    ],
+    "constraints": [
+      "Both inputs must be defined and their sum must be positive; the book does not specify a zero-denominator convention."
+    ]
+  },
+  {
+    "id": "false-positive-rate",
+    "title": "ROC false positive rate",
+    "origin": "derived_from_text",
+    "source_id": "content-p26-b010-l01",
+    "anchor": "rate of false alarms",
+    "expression": "fp / (fp + tn)",
+    "variables": {
+      "fp": {
+        "kind": "count",
+        "description": "Actual negatives flagged positive",
+        "unit": "examples"
+      },
+      "tn": {
+        "kind": "count",
+        "description": "Actual negatives correctly left unflagged",
+        "unit": "examples"
+      }
+    },
+    "output_unit": "fraction",
+    "context_ids": [
+      "content-p26-b003-l01"
+    ],
+    "constraints": [
+      "The actual-negative count must be positive; this complements specificity."
+    ]
+  },
+  {
+    "id": "euclidean-distance",
+    "title": "Euclidean distance",
+    "origin": "derived_from_text",
+    "source_id": "content-p30-b001-l01",
+    "anchor": "the straight-line distance between two points",
+    "expression": "sqrt(sum((left - right) ** 2))",
+    "variables": {
+      "left": {
+        "kind": "vector",
+        "description": "Coordinates of the first point",
+        "unit": "common coordinate units"
+      },
+      "right": {
+        "kind": "vector",
+        "description": "Coordinates of the second point",
+        "unit": "common coordinate units"
+      }
+    },
+    "output_unit": "coordinate units",
+    "constraints": [
+      "Coordinate vectors must be aligned and use comparable scales."
+    ]
+  },
+  {
+    "id": "manhattan-distance",
+    "title": "Manhattan distance",
+    "origin": "derived_from_text",
+    "source_id": "content-p30-b001-l01",
+    "anchor": "adds up the differences along each feature separately",
+    "expression": "sum(abs(left - right))",
+    "variables": {
+      "left": {
+        "kind": "vector",
+        "description": "Coordinates of the first point",
+        "unit": "common coordinate units"
+      },
+      "right": {
+        "kind": "vector",
+        "description": "Coordinates of the second point",
+        "unit": "common coordinate units"
+      }
+    },
+    "output_unit": "coordinate units"
+  },
+  {
+    "id": "hamming-distance",
+    "title": "Hamming distance",
+    "origin": "derived_from_text",
+    "source_id": "table-6.1.1",
+    "anchor": "number of positions that differ",
+    "expression": "count_different(left, right)",
+    "variables": {
+      "left": {
+        "kind": "categories",
+        "description": "First aligned sequence",
+        "unit": "positions"
+      },
+      "right": {
+        "kind": "categories",
+        "description": "Second aligned sequence of equal length",
+        "unit": "positions"
+      }
+    },
+    "output_unit": "positions",
+    "table_row": 4
+  },
+  {
+    "id": "knn-vote-fraction",
+    "title": "Nearest-neighbour vote fraction",
+    "origin": "derived_from_text",
+    "source_id": "content-p30-b006-l01",
+    "anchor": "the vote fraction—four in five",
+    "expression": "class_votes / neighbors",
+    "variables": {
+      "class_votes": {
+        "kind": "count",
+        "description": "Neighbours voting for the nominated class",
+        "unit": "examples"
+      },
+      "neighbors": {
+        "kind": "count",
+        "description": "Total selected neighbours, k",
+        "unit": "examples"
+      }
+    },
+    "output_unit": "fraction",
+    "worked_example_ids": [
+      "content-p30-b006-l01"
+    ],
+    "constraints": [
+      "Unweighted vote fraction, not a calibrated probability; neighbors must be positive."
+    ]
+  },
+  {
+    "id": "information-gain",
+    "title": "Decision-tree information gain",
+    "origin": "derived_from_text",
+    "source_id": "content-p34-b003-l01",
+    "anchor": "the impurity of the parent group minus the size-weighted average impurity of the child groups",
+    "expression": "parent_impurity - dot(child_sizes, child_impurities) / sum(child_sizes)",
+    "variables": {
+      "parent_impurity": {
+        "kind": "scalar",
+        "description": "Parent impurity under the selected measure",
+        "unit": "impurity units"
+      },
+      "child_sizes": {
+        "kind": "vector",
+        "description": "Sizes of the child groups",
+        "unit": "examples"
+      },
+      "child_impurities": {
+        "kind": "vector",
+        "description": "Impurity of each corresponding child group",
+        "unit": "impurity units"
+      }
+    },
+    "output_unit": "impurity units",
+    "constraints": [
+      "Use the same impurity measure throughout; the sum of child sizes must be positive."
+    ]
+  },
+  {
+    "id": "gini-impurity",
+    "title": "Gini impurity from class probabilities",
+    "origin": "derived_from_text",
+    "source_id": "content-p34-b002-l01",
+    "anchor": "the probability that two examples drawn at random from a group belong to different classes",
+    "expression": "1 - sum(class_probabilities ** 2)",
+    "variables": {
+      "class_probabilities": {
+        "kind": "vector",
+        "description": "Class probabilities, summing to one",
+        "unit": "probabilities"
+      }
+    },
+    "output_unit": "probability",
+    "constraints": [
+      "Interprets the two draws as independent draws from the class distribution."
+    ]
+  },
+  {
+    "id": "bagging-average",
+    "title": "Bagging average prediction",
+    "origin": "derived_from_text",
+    "source_id": "content-p34-b019-l01",
+    "anchor": "averages their predictions",
+    "expression": "mean(predictions)",
+    "variables": {
+      "predictions": {
+        "kind": "vector",
+        "description": "Numeric predictions from the base learners",
+        "unit": "target units"
+      }
+    },
+    "output_unit": "target units"
+  },
+  {
+    "id": "gradient-boosting-update",
+    "title": "Additive gradient boosting update",
+    "origin": "derived_from_text",
+    "source_id": "content-p35-b004-l01",
+    "anchor": "its contribution is scaled down by a shrinkage factor (learning rate) before being added",
+    "expression": "old_prediction + learning_rate * tree_prediction",
+    "variables": {
+      "old_prediction": {
+        "kind": "scalar",
+        "description": "Current ensemble prediction",
+        "unit": "prediction units"
+      },
+      "learning_rate": {
+        "kind": "scalar",
+        "description": "Shrinkage factor",
+        "unit": "dimensionless"
+      },
+      "tree_prediction": {
+        "kind": "scalar",
+        "description": "New tree's contribution before shrinkage",
+        "unit": "prediction units"
+      }
+    },
+    "output_unit": "prediction units"
+  },
+  {
+    "id": "perceptron",
+    "title": "Perceptron threshold",
+    "origin": "derived_from_text",
+    "source_id": "content-p38-b005-l01",
+    "anchor": "output is 1 if its weighted sum exceeds a threshold and 0 otherwise",
+    "expression": "greater_than(weighted_sum, threshold)",
+    "variables": {
+      "weighted_sum": {
+        "kind": "scalar",
+        "description": "Weighted input sum",
+        "unit": "score units"
+      },
+      "threshold": {
+        "kind": "scalar",
+        "description": "Threshold that must be exceeded",
+        "unit": "score units"
+      }
+    },
+    "output_unit": "binary 0 or 1",
+    "constraints": [
+      "The comparison is strict."
+    ]
+  },
+  {
+    "id": "relu",
+    "title": "Rectified linear unit (ReLU)",
+    "origin": "derived_from_text",
+    "source_id": "content-p39-b005-l01",
+    "anchor": "outputs its input unchanged when it is positive and zero otherwise",
+    "expression": "max(0, score)",
+    "variables": {
+      "score": {
+        "kind": "scalar",
+        "description": "Activation input",
+        "unit": "activation units"
+      }
+    },
+    "output_unit": "activation units"
+  },
+  {
+    "id": "cluster-centroid",
+    "title": "Cluster centroid",
+    "origin": "derived_from_text",
+    "source_id": "content-p43-b004-l01",
+    "anchor": "the average position of all examples in a cluster",
+    "expression": "mean_coordinates(points)",
+    "variables": {
+      "points": {
+        "kind": "matrix",
+        "description": "Nonempty matrix, one example per row",
+        "unit": "feature-coordinate units"
+      }
+    },
+    "output_unit": "feature-coordinate units",
+    "constraints": [
+      "Average each coordinate separately."
+    ]
+  },
+  {
+    "id": "within-cluster-sum-of-squares",
+    "title": "Within-cluster sum of squares (inertia)",
+    "origin": "derived_from_text",
+    "source_id": "content-p43-b006-l01",
+    "anchor": "adds up the squared distance from every example to the centroid of its cluster",
+    "expression": "sum(distances ** 2)",
+    "variables": {
+      "distances": {
+        "kind": "vector",
+        "description": "Each example’s distance to its assigned centroid",
+        "unit": "coordinate units"
+      }
+    },
+    "output_unit": "coordinate units squared",
+    "context_ids": [
+      "content-p43-b005-l01"
+    ],
+    "worked_example_ids": [
+      "content-p44-b002-l01"
+    ]
+  },
+  {
+    "id": "explained-variance-ratio",
+    "title": "PCA explained variance ratio",
+    "origin": "derived_from_text",
+    "source_id": "content-p45-b004-l01",
+    "anchor": "the share of the data’s total variation that lies along it",
+    "expression": "component_variance / total_variance",
+    "variables": {
+      "component_variance": {
+        "kind": "scalar",
+        "description": "Variance carried by the component",
+        "unit": "variance units"
+      },
+      "total_variance": {
+        "kind": "scalar",
+        "description": "Total variance across components",
+        "unit": "variance units"
+      }
+    },
+    "output_unit": "fraction",
+    "worked_example_ids": [
+      "content-p45-b025-l01"
+    ],
+    "constraints": [
+      "Total variance must be positive."
+    ]
+  }
+]

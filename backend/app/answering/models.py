@@ -1,0 +1,43 @@
+"""Strict structured outputs exchanged with the answer provider."""
+
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, StrictBool, StrictInt
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class EvidenceQuote(StrictModel):
+    evidence_id: str = Field(min_length=1)
+    quote: str = Field(min_length=1, max_length=2_000)
+
+
+class Claim(StrictModel):
+    text: str = Field(min_length=1, max_length=2_000)
+    evidence: list[EvidenceQuote] = Field(min_length=1, max_length=8)
+
+
+Numeric = StrictInt | Annotated[FiniteFloat, Field(strict=True)]
+Vector = Annotated[list[Numeric], Field(min_length=1, max_length=256)]
+Matrix = Annotated[list[Vector], Field(min_length=1, max_length=256)]
+
+
+class CalculationPlan(StrictModel):
+    formula_id: str = Field(pattern=r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
+    evidence_id: str = Field(min_length=1)
+    inputs: dict[str, Numeric | Vector | Matrix] = Field(max_length=16)
+    input_units: dict[str, str] = Field(max_length=16)
+    input_provenance: dict[str, list[str]] = Field(max_length=16)
+
+
+class AnswerDraft(StrictModel):
+    status: Literal["answer", "correction", "insufficient_evidence"]
+    claims: list[Claim] = Field(default_factory=list, max_length=12)
+    calculation: CalculationPlan | None = None
+    calculations: list[CalculationPlan] = Field(default_factory=list, max_length=8)
+
+
+class ClaimReview(StrictModel):
+    supported: list[StrictBool] = Field(max_length=12)

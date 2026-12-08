@@ -1,0 +1,409 @@
+{
+  "crop_sha256": {
+    "1.5.1": "8233c0b8d67001f1bcf9bab6bc45983cfc05efcb6116b9600fc0159c65a97433",
+    "2.2.1": "7111cc33d48fa70ac5f2884bdb4a80487068aa1569ae73bef122a072268ca86a",
+    "2.3.1": "37dac2b30b5dd73ca257180e17cf420652ee4756a1f02656fd1d276d87bfd3b7",
+    "3.2.1": "282b2b1e7ff31de433c5d0d3f9632e981e0e05e21887807f7f94ee1f0944b07f",
+    "3.3.1": "8e3917e7bc3c3242d98f6f491628d53bd07e56b230110526211bc52029eaf5e7",
+    "3.4.1": "d1170787c463626564ab19a2282f30bf7c21f525aec83fe896905a864e128236",
+    "4.1.1": "1595c7586836f4dd3080c8f4ee84cc531f3fb2dc2aa3e9adc6febf66ac025ecf",
+    "5.2.1": "48f57a9113690026268449e34509deb4d84eb49869d228aab018a07eca10b689",
+    "5.3.1": "7df8ea16ed4826204660e7728df860c6cddfff789c3ebdf6452a680457098713",
+    "5.5.1": "acb82cc362612b05554b6b588e029fb828b8da0e85e3210bd2f04bbf40679d26",
+    "6.1.1": "8bbf441b464ef93ed5aa6b147b71f75052cf6ef58e572d46d67e7c6adb0f53cd",
+    "7.1.1": "7413dde6dfd117632770ee76bc73bf9e395e985f50c27b81d5eb6d0bdba11285",
+    "7.1.2": "284793d7abdcf3408cf161072caca2d518cfd82572a719173b61655773731136",
+    "7.3.1": "bfd0fb9495a6feaa59ec3045b16c972e0d1c05008a839b7186990e0fda2474ef",
+    "8.1.1": "243ef713c870bd7537bb6aedf85b28b9f45a6a5936477a3c984a25de757e8e36",
+    "8.2.1": "79e389a600745069274036fac8212790c1665cb0795930ce9d390822d8bf0212",
+    "9.1.1": "1567cf8707789a5d71b36c6bc6c9a596131a07b2caffabbba07ddd25983c6808",
+    "9.3.1": "46eaffb2a33a2cb0d24cae9b9b0c3ac354932b6015ec46327e6cbde61b9a25cf"
+  },
+  "descriptions": {
+    "2.2.1": {
+      "notes": "Read the printed legend and panel title directly and verified the contour orientation. No exact heights were estimated.",
+      "replacement": {
+        "title": null,
+        "caption": "Figure 2.2.1. Left: Gaussian curves with different means and spreads. Right: contours of a two-dimensional Gaussian with strongly correlated features.",
+        "diagram_type": "density curves and bivariate contour plot",
+        "visible_labels": [
+          "Univariate Gaussian densities",
+          "Bivariate Gaussian, ρ = 0.7"
+        ],
+        "axes": [
+          {
+            "panel": "left",
+            "orientation": "x",
+            "label": "x",
+            "unit": null,
+            "tick_labels": [
+              "−6",
+              "−4",
+              "−2",
+              "0",
+              "2",
+              "4",
+              "6"
+            ]
+          },
+          {
+            "panel": "left",
+            "orientation": "y",
+            "label": null,
+            "unit": null,
+            "tick_labels": [
+              "0.0",
+              "0.1",
+              "0.2",
+              "0.3",
+              "0.4",
+              "0.5"
+            ]
+          },
+          {
+            "panel": "right",
+            "orientation": "x",
+            "label": "x₁",
+            "unit": null,
+            "tick_labels": [
+              "−2",
+              "0",
+              "2"
+            ]
+          },
+          {
+            "panel": "right",
+            "orientation": "y",
+            "label": "x₂",
+            "unit": null,
+            "tick_labels": [
+              "−3",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        ],
+        "legends": [
+          {
+            "panel": "left",
+            "label": "μ = 0, σ = 1",
+            "appearance": "blue solid"
+          },
+          {
+            "panel": "left",
+            "label": "μ = 0, σ = 2",
+            "appearance": "orange solid"
+          },
+          {
+            "panel": "left",
+            "label": "μ = 2, σ = 0.7",
+            "appearance": "green solid"
+          }
+        ],
+        "explicit_values": [
+          {
+            "label": "Bivariate correlation ρ",
+            "value": "0.7",
+            "source": "figure_text"
+          }
+        ],
+        "nodes": [],
+        "relationships": [],
+        "branch_conditions": [],
+        "trends_and_comparisons": [
+          "The orange curve is broader and lower than the blue curve, with the same centre. The green curve is narrower, taller and shifted right. The contours are nested ellipses tilted upward."
+        ],
+        "uncertain_information": [
+          "Exact peak heights are not annotated."
+        ]
+      }
+    },
+    "5.3.1": {
+      "notes": "Checked the printed AUCs, k value, axes and diagonal baseline. No points were digitized from the curves.",
+      "replacement": {
+        "title": null,
+        "caption": "Figure 5.3.1. ROC curves for two classifiers on the same test data.",
+        "diagram_type": "receiver operating characteristic (ROC) plot",
+        "visible_labels": [
+          "False positive rate",
+          "True positive rate"
+        ],
+        "axes": [
+          {
+            "panel": null,
+            "orientation": "x",
+            "label": "False positive rate",
+            "unit": null,
+            "tick_labels": [
+              "0.0",
+              "0.2",
+              "0.4",
+              "0.6",
+              "0.8",
+              "1.0"
+            ]
+          },
+          {
+            "panel": null,
+            "orientation": "y",
+            "label": "True positive rate",
+            "unit": null,
+            "tick_labels": [
+              "0.0",
+              "0.2",
+              "0.4",
+              "0.6",
+              "0.8",
+              "1.0"
+            ]
+          }
+        ],
+        "legends": [
+          {
+            "panel": null,
+            "label": "Logistic regression (AUC=0.86)",
+            "appearance": "blue solid, stepped"
+          },
+          {
+            "panel": null,
+            "label": "k-NN (k=15) (AUC=0.95)",
+            "appearance": "orange solid"
+          },
+          {
+            "panel": null,
+            "label": "Random guess",
+            "appearance": "gray dashed diagonal"
+          }
+        ],
+        "explicit_values": [
+          {
+            "label": "Logistic regression AUC",
+            "value": "0.86",
+            "source": "figure_text"
+          },
+          {
+            "label": "k-NN AUC",
+            "value": "0.95",
+            "source": "figure_text"
+          },
+          {
+            "label": "k-NN neighbour count",
+            "value": "15",
+            "source": "figure_text"
+          }
+        ],
+        "nodes": [],
+        "relationships": [],
+        "branch_conditions": [],
+        "trends_and_comparisons": [
+          "The orange k-NN curve rises more steeply near the origin and lies above the blue curve for much of the plot. Both rise above the dashed random-guess diagonal."
+        ],
+        "uncertain_information": [
+          "The individual threshold values and intermediate curve coordinates are not annotated."
+        ]
+      }
+    },
+    "8.2.1": {
+      "notes": "Read the legend styles and checked the negative branches against the plot. The Leaky ReLU slope is not printed.",
+      "replacement": {
+        "title": null,
+        "caption": "Figure 8.2.1. Common activation functions.",
+        "diagram_type": "activation curves",
+        "visible_labels": [
+          "Sigmoid",
+          "tanh",
+          "ReLU",
+          "Leaky ReLU"
+        ],
+        "axes": [
+          {
+            "panel": null,
+            "orientation": "x",
+            "label": "z",
+            "unit": null,
+            "tick_labels": [
+              "−4",
+              "−3",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          {
+            "panel": null,
+            "orientation": "y",
+            "label": null,
+            "unit": null,
+            "tick_labels": [
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        ],
+        "legends": [
+          {
+            "panel": null,
+            "label": "Sigmoid",
+            "appearance": "blue solid"
+          },
+          {
+            "panel": null,
+            "label": "tanh",
+            "appearance": "orange solid"
+          },
+          {
+            "panel": null,
+            "label": "ReLU",
+            "appearance": "green solid"
+          },
+          {
+            "panel": null,
+            "label": "Leaky ReLU",
+            "appearance": "purple dashed"
+          }
+        ],
+        "explicit_values": [],
+        "nodes": [],
+        "relationships": [],
+        "branch_conditions": [],
+        "trends_and_comparisons": [
+          "ReLU stays at zero for negative inputs, while Leaky ReLU slopes below zero. The two overlap to the right of the origin. Sigmoid and tanh flatten towards their upper levels."
+        ],
+        "uncertain_information": [
+          "The value of the Leaky ReLU slope is not printed."
+        ]
+      }
+    },
+    "2.3.1": {
+      "model_description_sha256": "366b148afb59ca8d65702a2cba73462796c2b407bfccde1d49967501d96835c8",
+      "notes": "Checked both contour panels, their axes and printed learning rates. The orange paths and red minima agree with the crop."
+    },
+    "3.3.1": {
+      "model_description_sha256": "27e4b415551287d67fd70f10b10513c4c42a91a22d344a71015b0dbd34f72e49",
+      "notes": "The center and right panels show y-axis tick marks, but the numbers are printed only at left.",
+      "corrections": {
+        "axes": [
+          {"panel": "Degree 1 (underfit)", "orientation": "x", "label": "x", "unit": null, "tick_labels": ["0.0", "0.5", "1.0"]},
+          {"panel": "Degree 1 (underfit)", "orientation": "y", "label": "y", "unit": null, "tick_labels": ["−1", "0", "1"]},
+          {"panel": "Degree 3 (good fit)", "orientation": "x", "label": "x", "unit": null, "tick_labels": ["0.0", "0.5", "1.0"]},
+          {"panel": "Degree 3 (good fit)", "orientation": "y", "label": null, "unit": null, "tick_labels": []},
+          {"panel": "Degree 12 (overfit)", "orientation": "x", "label": "x", "unit": null, "tick_labels": ["0.0", "0.5", "1.0"]},
+          {"panel": "Degree 12 (overfit)", "orientation": "y", "label": null, "unit": null, "tick_labels": []}
+        ]
+      }
+    },
+    "7.1.1": {
+      "model_description_sha256": "083393c49d143d3f90be378bfdcac4cb54c171e4d9ce062b43c5b3b1750de5f4",
+      "notes": "Checked all six edges and four distinct leaves. Replaced the generic yes/no condition list with complete paths and explicit threshold labels. No income currency is printed.",
+      "replacement": {
+        "title": null,
+        "caption": "Figure 7.1.1. A two-level decision tree for loan approval. Every path from the root to a leaf is a readable rule.",
+        "diagram_type": "binary decision tree",
+        "visible_labels": ["Income above 40k?", "Has guarantor?", "Debt ratio above 0.45?", "yes", "no", "Approve", "Reject"],
+        "axes": [],
+        "legends": [],
+        "explicit_values": [
+          {"label": "Income threshold", "value": "40k", "source": "figure_text"},
+          {"label": "Debt ratio threshold", "value": "0.45", "source": "figure_text"}
+        ],
+        "nodes": [
+          {"id": "income", "label": "Income above 40k?", "kind": "decision"},
+          {"id": "guarantor", "label": "Has guarantor?", "kind": "decision"},
+          {"id": "debt_ratio", "label": "Debt ratio above 0.45?", "kind": "decision"},
+          {"id": "guarantor_yes", "label": "Approve", "kind": "leaf"},
+          {"id": "guarantor_no", "label": "Reject", "kind": "leaf"},
+          {"id": "debt_ratio_yes", "label": "Reject", "kind": "leaf"},
+          {"id": "debt_ratio_no", "label": "Approve", "kind": "leaf"}
+        ],
+        "relationships": [
+          {"source": "income", "target": "guarantor", "condition": "no"},
+          {"source": "income", "target": "debt_ratio", "condition": "yes"},
+          {"source": "guarantor", "target": "guarantor_yes", "condition": "yes"},
+          {"source": "guarantor", "target": "guarantor_no", "condition": "no"},
+          {"source": "debt_ratio", "target": "debt_ratio_yes", "condition": "yes"},
+          {"source": "debt_ratio", "target": "debt_ratio_no", "condition": "no"}
+        ],
+        "branch_conditions": [
+          "Income above 40k? no → Has guarantor?; yes → Debt ratio above 0.45?",
+          "Has guarantor? yes → Approve; no → Reject.",
+          "Debt ratio above 0.45? yes → Reject; no → Approve."
+        ],
+        "trends_and_comparisons": [],
+        "uncertain_information": ["The income threshold is written as 40k; no currency is specified."]
+      }
+    },
+    "7.1.2": {
+      "model_description_sha256": "a89a5cb72d69f639b55184434d354873b6e7b4873d8192dc045063fe4c5df53a",
+      "notes": "Replaced an omitted coordinate-based statement with trends observable in the plot.",
+      "corrections": {
+        "explicit_values": [
+          {"label": "Gini legend multiplier", "value": "2", "source": "figure_text"}
+        ],
+        "trends_and_comparisons": [
+          "All three curves rise toward the middle of the horizontal axis and fall afterward.",
+          "Entropy and doubled Gini are smooth arches. The misclassification curve is lower and made of two straight segments."
+        ],
+        "uncertain_information": ["The turning point is shown graphically, but no exact coordinate is printed beside it."]
+      }
+    },
+    "7.3.1": {
+      "model_description_sha256": "743977b9cd8dd5fb15eb673612a0e1c3460194bb34224c93d9616026c5b6d7c8",
+      "notes": "Neither panel has a printed legend. The right y-axis zero is printed as 0.0.",
+      "corrections": {
+        "axes": [
+          {"panel": "left", "orientation": "horizontal", "label": "x₁", "unit": null, "tick_labels": ["−4", "−2", "0", "2", "4"]},
+          {"panel": "left", "orientation": "vertical", "label": "x₂", "unit": null, "tick_labels": ["−4", "−3", "−2", "−1", "0", "1", "2", "3", "4"]},
+          {"panel": "right", "orientation": "horizontal", "label": "x₁", "unit": null, "tick_labels": ["−1", "0", "1", "2"]},
+          {"panel": "right", "orientation": "vertical", "label": null, "unit": null, "tick_labels": ["−1.0", "−0.5", "0.0", "0.5", "1.0", "1.5"]}
+        ],
+        "legends": [],
+        "trends_and_comparisons": [
+          "The left panel uses a straight black boundary with dashed gray margin lines and circled support vectors.",
+          "The right panel uses a curved black boundary between the interleaved red and blue groups."
+        ]
+      }
+    },
+    "8.1.1": {
+      "model_description_sha256": "bdfabc4eba6d99162ca71833e5b4037cf0cbf47aa4a6e0d7ab2e5b7bc49aedf3",
+      "notes": "Restored the counts written as words in the caption and confirmed the fully connected edges between successive layers.",
+      "corrections": {
+        "explicit_values": [
+          {"label": "Inputs", "value": "three", "source": "caption"},
+          {"label": "Hidden layers", "value": "two", "source": "caption"},
+          {"label": "Units in each hidden layer", "value": "four", "source": "caption"},
+          {"label": "Outputs", "value": "two", "source": "caption"},
+          {"label": "Parameters including biases", "value": "46", "source": "caption"}
+        ],
+        "uncertain_information": []
+      }
+    },
+    "9.3.1": {
+      "model_description_sha256": "8302cebceaf7c8dcf14d7679c836c348e6e661def2168c19e9521e5823e94bff",
+      "notes": "The caption says about 20 components, not exactly 20, and the plot does not label the precise crossing of the dashed reference line.",
+      "corrections": {
+        "explicit_values": [
+          {"label": "Components retaining 90% of the variation", "value": "about 20", "source": "caption"},
+          {"label": "Total components", "value": "64", "source": "caption"},
+          {"label": "Variation retained", "value": "90%", "source": "caption"},
+          {"label": "Digit image dimensions", "value": "8×8", "source": "figure_text"}
+        ],
+        "trends_and_comparisons": [
+          "The left panel shows a longer PC1 direction along the main spread of points and a shorter PC2 direction.",
+          "The right panel's individual bars decrease and the cumulative curve rises, then levels off."
+        ],
+        "uncertain_information": ["No precise component coordinate is labeled where the cumulative curve meets the dotted line."]
+      }
+    }
+  }
+}
