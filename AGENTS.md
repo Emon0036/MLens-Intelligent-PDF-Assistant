@@ -6,7 +6,7 @@ When taking over from another agent, read [AGENT_HANDOFF.md](./AGENT_HANDOFF.md)
 
 ## Scope and stack
 
-- Use Python/FastAPI, React/Vite/Tailwind CSS, PyMuPDF and pdfplumber, the Gemini API for answer generation and figure vision, Sentence Transformers with `all-MiniLM-L6-v2`, persistent FAISS, BM25, JSON metadata, and Pytest. Do not add databases, authentication, or unrelated frameworks.
+- Use Python/FastAPI, React/Vite/Tailwind CSS, PyMuPDF and pdfplumber, Groq Cloud by default for answer generation (Gemini optionally and for offline vision jobs), Sentence Transformers with `all-MiniLM-L6-v2`, persistent FAISS, BM25, JSON metadata, and Pytest. Do not add databases, authentication, or unrelated frameworks.
 - The sole factual corpus is [Machine_Learning_Essentials.pdf](./Machine_Learning_Essentials.pdf). A NidusLab problem statement, if supplied, is requirements material only. Never index it, evaluation fixtures, repository docs, chat history, or other files. Do not use web search or the model's prior knowledge to fill evidence gaps. User-supplied numerical inputs may be used as hypothetical inputs, not textbook facts.
 - Keep ingestion offline from the request path, keep stages independently testable, and keep the local setup understandable to a beginner. Do not commit API keys, local environments, caches, or generated indexes. Use server-side environment variables and a placeholder-only `.env.example`.
 
@@ -23,10 +23,10 @@ When taking over from another agent, read [AGENT_HANDOFF.md](./AGENT_HANDOFF.md)
 
 - Track all 15 tables and all 18 figures. Keep table row/column relationships, headers, blank cells, units, and meaningful notes. Index figure captions and reviewed, detailed descriptions; use the rendered figure and nearby context to verify visual claims.
 - Treat each complete table, formula with required definitions, and worked example as an atomic evidence record. If a full record exceeds the embedding limit, index short discovery representations mapped to that record; do not pass fragments as if they were complete evidence. Keep PDF page spans and source locators in internal metadata for cross-page records.
-- Use deterministic Python for calculated values, with typed, allowlisted operations and validated inputs, units, bounds, and rounding. Treat Gemini output as data; never use `eval`, `exec`, or execute model-generated code. Do not hardcode evaluation answers or special-case evaluation prompts.
+- Use deterministic Python for calculated values, with typed, allowlisted operations and validated inputs, units, bounds, and rounding. Treat all model output as data; never use `eval`, `exec`, or execute model-generated code. Do not hardcode evaluation answers or special-case evaluation prompts.
 - Handle invalid and blank questions, missing/unreadable PDFs, stale or corrupt indexes, malformed model output, and provider errors/timeouts explicitly. Do not disclose secrets or return internal traces to clients.
 
 ## Delivery and verification
 
 - Change only the current phase's scope. Verify changes through the normal entry points and note what was run, what was not, and why. Do not claim a test passed or a mistake happened without evidence.
-- The final delivery includes working source in a private GitHub repository, `README.md`, `ARCHITECTURE.md`, `TEST_REPORT.md`, `AI_USAGE.md`, `.env.example`, and at least 20 scored questions (at least four each for text, tables, figures, calculations, and out-of-book), with false-premise and formula/worked-example coverage. Record at least three genuinely observed mistakes with their explanations and retest status. Prepare a 3–5 minute demo walkthrough.
+- The final delivery includes working source in a public GitHub repository (the recruiter changed this from private on 2026-12-10; the textbook PDF, generated data, and keys stay out of Git), `README.md`, `ARCHITECTURE.md`, `TEST_REPORT.md`, `AI_USAGE.md`, `.env.example`, and at least 20 scored questions (at least four each for text, tables, figures, calculations, and out-of-book), with false-premise and formula/worked-example coverage. Record at least three genuinely observed mistakes with their explanations and retest status. Prepare a 3–5 minute demo walkthrough.

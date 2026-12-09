@@ -40,7 +40,7 @@ CASES = {
     "Using the textbook house-price model, calculate for area 83 m² and age 7 years.": (
         AnswerDraft(status="answer", calculation={
             "formula_id": "house-price-model", "evidence_id": "chunk-formula-house-price-model",
-            "inputs": {"area": 83, "age": 7}, "input_units": {"area": "m²", "age": "years"},
+            "inputs": {"area": 83, "age": 7}, "input_units": {},
             "input_provenance": {"area": [], "age": []},
         }),
         {("formula", 15, ""), ("formula", 16, "")},
@@ -95,7 +95,7 @@ def live_retrieval_client(textbook_path):
         "backend/data/extracted/document_manifest.json",
     )):
         pytest.skip("Build the textbook and index artifacts to run the real-retriever API tests.")
-    settings = Settings(_env_file=None, GEMINI_API_KEY="offline-test-placeholder", pdf_path=textbook_path)
+    settings = Settings(_env_file=None, LLM_PROVIDER="gemini", GEMINI_API_KEY="offline-test-placeholder", pdf_path=textbook_path)
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr("app.answering.service.GeminiAnswerProvider", ScriptedGemini)
         with TestClient(create_app(settings)) as client:

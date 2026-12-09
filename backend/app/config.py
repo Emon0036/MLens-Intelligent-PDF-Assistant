@@ -1,6 +1,7 @@
 """Backend settings, loaded from the environment or the repository's .env."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -25,8 +26,14 @@ class Settings(BaseSettings):
     extracted_dir: Path = Path("backend/data/extracted")
     processed_dir: Path = Path("backend/data/processed")
     figure_dir: Path = Path("backend/data/figures")
+    figure_reviews_path: Path = Path("backend/app/ingestion/figure_reviews.json")
     vision_model: str = "gemini-4-hydrogen"
     answer_model: str = "gemini-4-hydrogen"
+    llm_provider: Literal["groq", "gemini"] = Field(default="groq", validation_alias="LLM_PROVIDER")
+    groq_model: Literal["openai/gpt-oss-120b", "openai/gpt-oss-20b"] = Field(
+        default="openai/gpt-oss-120b", validation_alias="GROQ_MODEL"
+    )
+    groq_api_key: SecretStr | None = Field(default=None, validation_alias="GROQ_API_KEY")
     retrieval_semantic_candidates: int = Field(default=15, ge=1)
     retrieval_keyword_candidates: int = Field(default=15, ge=1)
     retrieval_top_k: int = Field(default=7, ge=1)
@@ -34,3 +41,11 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = Field(
         default=None, validation_alias="GEMINI_API_KEY"
     )
+
+    @property
+    def active_answer_model(self) -> str:
+        return self.groq_model if self.llm_provider == "groq" else self.answer_model
+
+    @property
+    def active_answer_key(self) -> SecretStr | None:
+        return self.groq_api_key if self.llm_provider == "groq" else self.gemini_api_key

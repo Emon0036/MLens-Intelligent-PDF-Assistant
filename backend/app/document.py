@@ -11,13 +11,13 @@ import pymupdf
 from .config import PROJECT_ROOT, Settings
 from .ingestion.extract import TEXTBOOK_PAGES, TEXTBOOK_SHA256
 from .ingestion.figure_layout import FIGURE_PAGES
+from .ingestion.figure_reviews import load_figure_review_ledger
 from .ingestion.tables import TABLE_PAGES
 
 PDF_FILENAME = "Machine_Learning_Essentials.pdf"
 DOCUMENT_ID = "machine-learning-essentials"
 PDF_RENDER_DPI = 144
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
-FIGURE_REVIEW_LEDGER = Path(__file__).with_name("ingestion") / "figure_reviews.json"
 _pdf_lock = Lock()  # PyMuPDF must not be called concurrently by ASGI worker threads.
 logger = logging.getLogger(__name__)
 
@@ -63,38 +63,47 @@ def _load_tables(extracted: Path, manifest: dict) -> dict[str, dict]:
     return tables
 
 
-def _load_figures(extracted: Path, directory: Path, manifest: dict) -> tuple[dict[str, dict], dict[str, bytes]]:
+def _load_figures(
+    extracted: Path, directory: Path, manifest: dict, review_ledger_path: Path,
+) -> tuple[dict[str, dict], dict[str, bytes]]:
     figures = _verified_inventory(json.loads((extracted / "figures.json").read_bytes()), "figure", FIGURE_PAGES)
     report = json.loads((extracted / "figure_verification_report.json").read_bytes())
     if report["source_sha256"] != TEXTBOOK_SHA256:
         raise DocumentUnavailable("The figures belong to another document.")
-    reviewed = json.loads(FIGURE_REVIEW_LEDGER.read_bytes())["crop_sha256"]
+    reviewed = load_figure_review_ledger(review_ledger_path)["crop_sha256"]
     reported = {item["label"]: item for item in report["figures"]}
     text = verified_bytes(extracted / "text.json", manifest["output_sha256"]["text.json"])
     captions = {item["id"]: item for item in json.loads(text) if item["content_type"] == "figure_caption"}
     images = {}
+    verified_figures = {}
     root = directory.resolve()
     for identifier, figure in figures.items():
         # Derive names from the verified inventory, not from a request or
         # an unchecked path in generated metadata.
         name = f"{identifier}.png"
         path = (root / name).resolve()
-        caption = captions[figure["caption_record_id"]]
+        caption = captions.get(figure["caption_record_id"])
+        report_item = reported.get(figure["label"])
         if (
             path.parent != root or figure["image"] != name
-            or figure["crop_review"] != "manually_checked"
-            or figure["image_sha256"] != reviewed[figure["number"]]
-            or any(reported[figure["label"]][key] != figure[key]
+            or caption is None or report_item is None
+            or any(report_item[key] != figure[key]
                    for key in ("image", "pdf_page", "crop_review", "review_status"))
             or caption["content"] != figure["caption"]
             or any(caption[key] != figure[key] for key in ("label", "section", "pdf_page"))
         ):
-            raise DocumentUnavailable("The figure image or its review does not match.")
+            raise DocumentUnavailable("The figure inventory or report does not match.")
+        if (
+            figure["crop_review"] != "manually_checked"
+            or figure["image_sha256"] != reviewed.get(figure["number"])
+        ):
+            continue
         image = verified_bytes(path, figure["image_sha256"])
         if not image.startswith(PNG_SIGNATURE):
             raise DocumentUnavailable("The verified crop is not a PNG.")
+        verified_figures[identifier] = figure
         images[identifier] = image
-    return figures, images
+    return verified_figures, images
 
 
 class DocumentStore:
@@ -134,7 +143,7 @@ class DocumentStore:
             "page_labels": self.page_labels,
             "figures": summarize(self.figures),
             "tables": summarize(self.tables),
-            "figures_ready": self.figures is not None,
+            "figures_ready": len(self.figures or {}) == len(FIGURE_PAGES),
             "tables_ready": self.tables is not None,
         }
 
@@ -161,7 +170,9 @@ def load_document(settings: Settings) -> DocumentStore:
     except (OSError, ValueError, KeyError, TypeError) as error:
         logger.warning("Verified tables unavailable: %s", type(error).__name__)
     try:
-        store.figures, store.figure_images = _load_figures(extracted, PROJECT_ROOT / settings.figure_dir, manifest)
+        store.figures, store.figure_images = _load_figures(
+            extracted, PROJECT_ROOT / settings.figure_dir, manifest, settings.figure_reviews_path,
+        )
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         logger.warning("Verified figure images unavailable: %s", type(error).__name__)
     return store

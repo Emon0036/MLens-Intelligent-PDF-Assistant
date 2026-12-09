@@ -24,21 +24,19 @@ from ..retrieval.corpus import load_corpus
 from ..retrieval.embeddings import DEFAULT_MODEL_DIR
 from ..retrieval.index import DEFAULT_INDEX_DIR, IndexStateError
 from ..retrieval.search import RetrievalOptions, Retriever
+from .groq_provider import GroqAnswerProvider
 from .models import AnswerDraft, CalculationPlan, Claim
 from .provider import (
     GeminiAnswerProvider,
     ProviderFailure,
+    requires_calculation,
 )
 
 logger = logging.getLogger(__name__)
 ABSTENTION = "The textbook does not contain enough information to answer this question."
-CALCULATION_INTENT = re.compile(r"^\s*(?:please\s+)?(?:calculate|compute|work out)\b", re.I)
-NUMERIC_QUESTION = re.compile(
-    r"\b(?:price|residual|posterior|weight update|sigmoid|odds|softmax|mse|rmse|mae|accuracy|precision|recall|specificity|f1|information gain|centroid|parameters)\b", re.I,
-)
-OPERAND_MARKER = re.compile(r"\b(?:tp|tn|fp|fn)\s*[:=]?\s*\d|\d\s*(?:%|m[²2])|\[\s*[-+−]?\d", re.I)
 EXAMPLE_REQUEST = re.compile(r"\b(?:examples?|(?:table|figure)\s+(?:[a-z]|\d+)\.\d+\.\d+)\b", re.I)
 SUPPORTED_TYPES = {"text", "table", "figure", "formula"}
+YES_NO_QUESTION = re.compile(r"^\s*(?:does|do|did|is|are|can|will)\b", re.I)
 
 
 class AnswerServiceUnavailable(Exception):
@@ -169,6 +167,41 @@ def _public_sources(records: list[dict]) -> list[dict]:
     )
 
 
+def _table_contrast(question: str, claims: list[Claim], supplied: dict[str, dict]) -> str:
+    """Show the other side of a verified yes/no comparison using actual table cells."""
+    if not YES_NO_QUESTION.search(question):
+        return ""
+    answer = " ".join(claim.text for claim in claims).casefold()
+    for claim in claims:
+        for citation in claim.evidence:
+            record = supplied[citation.evidence_id]
+            if record["type"] != "table" or not citation.quote.startswith("|"):
+                continue
+            table = [line for line in record["content"].splitlines() if line.startswith("|")]
+            if not table or citation.quote not in table[2:]:
+                continue
+            headings, row = ([part.strip() for part in line.strip("|").split("|")]
+                             for line in (table[0], citation.quote))
+            if len(headings) != len(row) or set(row[1:]) != {"yes", "no"}:
+                continue
+            columns = list(zip(headings[1:], row[1:], strict=True))
+            subjects = [(label, value) for label, value in columns if label and
+                        re.search(rf"\b{re.escape(label)}\b", question, flags=re.I)]
+            if len(subjects) != 1 or subjects[0][1] != "no":
+                continue
+            alternatives = [label for label, value in columns if label and value == "yes"]
+            unseen = [label for label in alternatives if label.casefold() not in answer]
+            if unseen:
+                details = f"The same table marks {', '.join(unseen)} as yes for “{row[0]}”."
+                for line in table[2:]:
+                    benefit = [part.strip() for part in line.strip("|").split("|")]
+                    if len(unseen) == 1 and len(benefit) == len(headings) and benefit[0].casefold() == "main benefit":
+                        details += f" Its listed main benefit is {benefit[headings.index(unseen[0])]}."
+                        break
+                return details
+    return ""
+
+
 class AnswerService:
     def __init__(
         self,
@@ -191,7 +224,7 @@ class AnswerService:
 
     def answer(self, question: str) -> dict:
         if self.provider is None:
-            raise AnswerServiceUnavailable("Gemini credentials are not configured.")
+            raise AnswerServiceUnavailable("Answer-provider credentials are not configured.")
         try:
             result = self.retriever.search(question)
         except (IndexStateError, OSError, ValueError, KeyError, RuntimeError) as error:
@@ -249,7 +282,7 @@ class AnswerService:
                     "sources": [distinct[key] for key in sorted(distinct)]}
         if not draft.claims:
             raise ProviderFailure("invalid_model_response")
-        if CALCULATION_INTENT.search(question) or (NUMERIC_QUESTION.search(question) and OPERAND_MARKER.search(question)):
+        if requires_calculation(question):
             raise ProviderFailure("missing_deterministic_calculation_plan")
         return self._ground_claims(question, draft.claims, supplied)
 
@@ -300,8 +333,11 @@ class AnswerService:
         sources = _public_sources(used)
         if not sources:
             raise ProviderFailure("invalid_evidence_metadata")
+        paragraphs = [claim.text for claim in claims]
+        if contrast := _table_contrast(question, claims, supplied):
+            paragraphs.append(contrast)
         return {
-            "answer": "\n\n".join(claim.text for claim in claims),
+            "answer": "\n\n".join(paragraphs),
             "sources": sources,
         }
 
@@ -323,6 +359,11 @@ class AnswerService:
         formula = {**formula, "variables": {
             **formula["variables"], **variable_details(EXTRA_VARIABLES.get(plan.formula_id, {})),
         }}
+        # Units are fixed by the verified formula, not negotiated with the model.
+        # Still reject any explicit conflicting annotation and check the actual
+        # text occurrence of each operand, including the user's written unit.
+        units = {name: formula["variables"][name]["unit"] for name in plan.inputs
+                 if name in formula["variables"]} | plan.input_units
         method_ids = {plan.evidence_id}
         if plan.formula_id in SUPPLEMENTAL:
             method_ids.update(identifier for identifier, record in supplied.items() if supports(plan.formula_id, record))
@@ -331,7 +372,7 @@ class AnswerService:
             inputs = validate_inputs(plan.formula_id, plan.inputs)
         except MissingCalculationInputs as missing:
             used_ids = self._validate_input_provenance(
-                question, plan.inputs, plan.input_units, plan.input_provenance, formula, supplied,
+                question, plan.inputs, units, plan.input_provenance, formula, supplied,
             )
             variables = formula["variables"]
             names = [
@@ -357,7 +398,7 @@ class AnswerService:
         if set(input_values) != set(plan.inputs):
             raise ProviderFailure("invalid_calculation_plan")
         used_ids = self._validate_input_provenance(
-            question, input_values, plan.input_units, plan.input_provenance, formula, supplied,
+            question, input_values, units, plan.input_provenance, formula, supplied,
         )
         used_ids.update(method_ids)
 
@@ -399,11 +440,10 @@ class AnswerService:
             provenance = provenance_by_name[name]
             if not isinstance(provenance, list) or len(provenance) != len(set(provenance)):
                 raise ProviderFailure("invalid_calculation_provenance")
-            if not provenance:
+            require_user_input = bool(provenance) and not EXAMPLE_REQUEST.search(question)
+            if not provenance or require_user_input:
                 text = question
             else:
-                if not EXAMPLE_REQUEST.search(question):
-                    raise ProviderFailure("unrequested_calculation_example_inputs")
                 records = []
                 for identifier in provenance:
                     record = supplied.get(identifier)
@@ -414,6 +454,8 @@ class AnswerService:
                 text = "\n".join(record["content"] for record in records)
             observed = verified_units(name, value, variables[name]["unit"], text)
             if not observed:
+                if require_user_input:
+                    raise ProviderFailure("unrequested_calculation_example_inputs")
                 raise ProviderFailure("unverified_calculation_input")
             dimension = variables[name]["unit"]
             if dimension in {"target units", "impurity units"}:
@@ -436,7 +478,8 @@ class AnswerService:
 
 
 def create_answer_service(settings: Settings) -> AnswerService:
-    key = settings.gemini_api_key.get_secret_value().strip() if settings.gemini_api_key else ""
+    credential = settings.active_answer_key
+    key = credential.get_secret_value().strip() if credential else ""
     pdf_path = PROJECT_ROOT / settings.pdf_path
     processed_dir = PROJECT_ROOT / settings.processed_dir
     extracted_dir = PROJECT_ROOT / settings.extracted_dir
@@ -459,5 +502,6 @@ def create_answer_service(settings: Settings) -> AnswerService:
     except (OSError, ValueError, KeyError, ImportError, RuntimeError) as error:
         logger.warning("Answer service initialization failed: %s", type(error).__name__)
         raise AnswerServiceUnavailable("Local textbook artifacts are unavailable.") from None
-    provider = GeminiAnswerProvider(key, settings.answer_model) if key else None
+    adapter = GroqAnswerProvider if settings.llm_provider == "groq" else GeminiAnswerProvider
+    provider = adapter(key, settings.active_answer_model) if key else None
     return AnswerService(retriever, provider, formulas)

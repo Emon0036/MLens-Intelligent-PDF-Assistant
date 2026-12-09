@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from app.config import PROJECT_ROOT, Settings
 from app.document import DocumentStore, PNG_SIGNATURE
 from app.ingestion.extract import TEXTBOOK_SHA256
+from app.ingestion.figures import build_figures
 from app.main import create_app
 from app.retrieval.index import DEFAULT_INDEX_DIR
 
@@ -19,6 +20,15 @@ from app.retrieval.index import DEFAULT_INDEX_DIR
 class NoAnswerNeeded:
     def answer(self, question):
         raise AssertionError("Document endpoints must not call the answer service.")
+
+
+def _build_document_assets(extracted, textbook_path, figure_dir):
+    extracted_dir, _ = extracted
+    build_figures(
+        textbook_path, extracted_dir, figure_dir,
+        Settings(_env_file=None, GEMINI_API_KEY=None),
+    )
+    return extracted_dir
 
 
 @pytest.fixture
@@ -68,6 +78,44 @@ def test_verified_figure_and_structured_table(document_client):
     assert (table["label"], table["pdf_page"]) == ("Table 5.3.1", 25)
     assert table["rows"] and table["merged_cells"]
     assert document_client.get("/document/tables/table-A.1.1").status_code == 200
+
+
+def test_missing_review_ledger_disables_unverified_figures_only(extracted, textbook_path, tmp_path):
+    extracted_dir = _build_document_assets(extracted, textbook_path, tmp_path / "crops")
+    settings = Settings(
+        _env_file=None, GEMINI_API_KEY=None, pdf_path=textbook_path,
+        extracted_dir=extracted_dir, figure_dir=tmp_path / "crops",
+        figure_reviews_path=tmp_path / "not-created.json",
+    )
+    with TestClient(create_app(settings, answer_service=NoAnswerNeeded())) as client:
+        metadata = client.get("/document").json()
+        assert metadata["figures"] == [] and not metadata["figures_ready"]
+        assert len(metadata["tables"]) == 15 and metadata["tables_ready"]
+        assert client.get("/document/figures/figure-7.1.1").status_code == 503
+        assert client.get("/document/pages/33").status_code == 200
+        assert client.get("/document/pdf").status_code == 200
+        assert client.get("/document/tables/table-5.3.1").status_code == 200
+
+
+def test_custom_partial_ledger_serves_only_its_verified_crop(extracted, textbook_path, tmp_path):
+    extracted_dir = _build_document_assets(extracted, textbook_path, tmp_path / "crops")
+    figures = json.loads((extracted_dir / "figures.json").read_bytes())
+    reviewed = next(figure for figure in figures if figure["number"] == "7.1.1")
+    ledger_path = tmp_path / "custom-ledger.json"
+    ledger_path.write_text(json.dumps({
+        "crop_sha256": {reviewed["number"]: reviewed["image_sha256"]},
+        "descriptions": {},
+    }), encoding="utf-8")
+    settings = Settings(
+        _env_file=None, GEMINI_API_KEY=None, pdf_path=textbook_path, extracted_dir=extracted_dir,
+        figure_dir=tmp_path / "crops", figure_reviews_path=ledger_path,
+    )
+    with TestClient(create_app(settings, answer_service=NoAnswerNeeded())) as client:
+        metadata = client.get("/document").json()
+        assert [figure["label"] for figure in metadata["figures"]] == [reviewed["label"]]
+        assert not metadata["figures_ready"]
+        assert client.get("/document/figures/figure-7.1.1").status_code == 200
+        assert client.get("/document/figures/figure-7.1.2").status_code == 503
 
 
 @pytest.mark.parametrize("path", [

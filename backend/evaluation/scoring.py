@@ -139,10 +139,14 @@ def summarize(rows: list[dict]) -> dict:
         return metric(row["grade"].get(field) for row in subset)
 
     retrieved = [row["retrieval"] for row in rows if row.get("retrieval") is not None]
+    attempts = [attempt["http_status"] for row in rows
+                for attempt in row.get("attempts", [{"http_status": row["http_status"]}]
+                                       if row.get("http_status") is not None else [])]
     return {
         "cases": len(rows),
         "requests_attempted": sum(row.get("http_status") is not None for row in rows),
         "http_200": sum(row.get("http_status") == 200 for row in rows),
+        "http_attempts_by_status": {str(status): count for status, count in sorted(Counter(attempts).items())},
         "states": dict(Counter(row["grade"]["state"] for row in rows)),
         "answer_accuracy": accuracy(rows, "answer_correct"),
         "answer_accuracy_by_category": {

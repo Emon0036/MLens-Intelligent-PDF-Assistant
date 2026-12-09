@@ -178,6 +178,21 @@ def test_claim_cannot_cite_an_id_not_supplied_for_this_request():
         service.answer("What is a decision tree?")
 
 
+def test_comparative_no_answer_can_show_the_other_verified_table_column():
+    row = "| Keeps selected items | no | yes |"
+    table = {
+        **prose_record(), "type": "table", "label": "Table 1.1.1",
+        "content": f"| | Alpha | Beta |\n| --- | --- | --- |\n{row}",
+        "source_refs": [source_ref(kind="table", label="Table 1.1.1")],
+    }
+    claim = {"text": "No, Alpha does not keep them.", "evidence": [{"evidence_id": table["id"], "quote": row}]}
+    service = AnswerService(FakeRetriever([table]), FakeProvider(AnswerDraft(status="answer", claims=[claim])), FormulaCatalog({}))
+
+    answer = service.answer("Does Alpha keep selected items?")
+    assert "marks Beta as yes" in answer["answer"]
+    assert [source["label"] for source in answer["sources"]] == ["Table 1.1.1"]
+
+
 def test_gemini_request_is_typed_and_contains_only_current_evidence():
     import json
     from types import SimpleNamespace
@@ -186,7 +201,7 @@ def test_gemini_request_is_typed_and_contains_only_current_evidence():
         def create(self, **_kwargs):
             self.arguments = _kwargs
             return SimpleNamespace(
-                output_text='{"status":"insufficient_evidence","claims":[],"calculation":null}'
+                output_text='{"status":"insufficient_evidence","calculation":null}'
             )
 
     provider = GeminiAnswerProvider.__new__(GeminiAnswerProvider)

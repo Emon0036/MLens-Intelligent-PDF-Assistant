@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from collections.abc import Callable
 from hashlib import sha256
 from pathlib import Path
 
@@ -13,9 +14,13 @@ from ..config import PROJECT_ROOT, Settings
 from .artifacts import write_file, write_json
 from .extract import ExtractionError, read_textbook
 from .figure_layout import FIGURE_PAGES, FigureCrop, crop_figures
+from .figure_reviews import (
+    initialize_figure_review_ledger,
+    load_figure_review_ledger,
+    resolve_ledger_path,
+)
 from .figure_vision import PROMPT_VERSION, GeminiVision, VisionDescription, VisionFailure
 
-REVIEWS_PATH = Path(__file__).with_name("figure_reviews.json")
 REVIEW_STATES = ("automatically_generated", "manually_checked", "corrected", "pending")
 LEGACY_MODEL = "gemini-3.1-flash-lite"
 LEGACY_PROMPT_VERSION = "figure-vision-v1"
@@ -121,12 +126,17 @@ def apply_review(crop: FigureCrop, generated: VisionDescription | None, review_b
 def build_figures(
     pdf_path: Path, extracted_dir: Path, figure_dir: Path, settings: Settings, *,
     describe: bool = False, rebuild: bool = False, selected: str | None = None,
-    client_factory=GeminiVision, progress=lambda message: None, preflight_blocker: str | None = None,
+    client_factory: Callable[[str, str], GeminiVision] = GeminiVision,
+    progress=lambda message: None, preflight_blocker: str | None = None,
+    review_ledger_path: Path | None = None, initialize_reviews: bool = False,
 ) -> dict:
     pages, _, source_sha256, pdf_bytes = read_textbook(pdf_path)
     captions = read_caption_source(extracted_dir, source_sha256)
     crops = crop_figures(pdf_bytes, pages, captions)
-    rules = json.loads(REVIEWS_PATH.read_text(encoding="utf-8"))
+    ledger_path = resolve_ledger_path(review_ledger_path or settings.figure_reviews_path)
+    if initialize_reviews:
+        initialize_figure_review_ledger(ledger_path, [crop.metadata["number"] for crop in crops])
+    rules = load_figure_review_ledger(ledger_path)
     # Publish all crops before network work. A failed call must not lose local artwork.
     for crop in crops:
         write_file(figure_dir / crop.metadata["image"], crop.png)
@@ -195,6 +205,11 @@ def main() -> int:
     parser.add_argument("--pdf", type=Path, help="Override the configured textbook path.")
     parser.add_argument("--extracted-dir", type=Path, default=Path("backend/data/extracted"))
     parser.add_argument("--figure-dir", type=Path, default=Path("backend/data/figures"))
+    parser.add_argument("--review-ledger", type=Path, help="Override MLENS_FIGURE_REVIEWS_PATH.")
+    parser.add_argument(
+        "--init-review-ledger", action="store_true",
+        help="Create an empty local ledger for the extracted figure inventory; never overwrites an existing file.",
+    )
     parser.add_argument("--describe", action="store_true", help="Request Gemini descriptions for cache misses.")
     parser.add_argument("--rebuild", action="store_true", help="Request fresh descriptions even when cached.")
     parser.add_argument("--figure", choices=FIGURE_PAGES, help="Limit Gemini requests to this figure number.")
@@ -205,6 +220,8 @@ def main() -> int:
             PROJECT_ROOT / (arguments.pdf or settings.pdf_path), PROJECT_ROOT / arguments.extracted_dir,
             PROJECT_ROOT / arguments.figure_dir, settings, describe=arguments.describe,
             rebuild=arguments.rebuild, selected=arguments.figure,
+            review_ledger_path=arguments.review_ledger,
+            initialize_reviews=arguments.init_review_ledger,
             progress=lambda message: print(message, flush=True),
         )
     except ValidationError:
@@ -214,6 +231,8 @@ def main() -> int:
         print(f"Figure extraction failed: {error}", file=sys.stderr)
         return 1
     print(f"Saved {report['figure_count']} figure crops. Gemini: {report['generation_counts']}.")
+    if arguments.init_review_ledger:
+        print("The new ledger contains no approved descriptions; review each local crop before rebuilding.")
     return 0
 
 

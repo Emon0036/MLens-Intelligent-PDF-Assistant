@@ -17,6 +17,7 @@ from .answering.service import (
 )
 from .calculation.operations import CalculationError
 from .document import PDF_FILENAME, TEXTBOOK_PAGES, DocumentStore
+from .ingestion.figure_layout import FIGURE_PAGES
 from .schemas import AskRequest, AskResponse, HealthResponse
 
 router = APIRouter()
@@ -28,7 +29,7 @@ def health(request: Request) -> HealthResponse:
     """Report liveness and startup readiness without a provider request."""
     service = request.app.state.answer_service
     document = request.app.state.document_store
-    key = request.app.state.settings.gemini_api_key
+    key = request.app.state.settings.active_answer_key
     configured = (
         getattr(service, "provider_configured", True) if service is not None
         else bool(key and key.get_secret_value().strip())
@@ -42,7 +43,7 @@ def health(request: Request) -> HealthResponse:
         retrieval_ready=service is not None,
         provider=provider,
         document_ready=document is not None,
-        figures_ready=document is not None and document.figures is not None,
+        figures_ready=document is not None and len(document.figures or {}) == len(FIGURE_PAGES),
         tables_ready=document is not None and document.tables is not None,
     )
 
@@ -79,10 +80,11 @@ def ask(body: AskRequest, request: Request) -> AskResponse:
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="The answer provider is not available to this service.",
         ) from None
-    except ProviderRateLimited:
+    except ProviderRateLimited as error:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="The answer provider is rate limited. Try again later.",
+            headers={"Retry-After": str(error.retry_after)} if error.retry_after is not None else None,
         ) from None
     except ProviderTimeout:
         raise HTTPException(
@@ -155,8 +157,10 @@ def document_figure(figure_id: FigureId, request: Request) -> Response:
     images = _document(request).figure_images
     if images is None:
         raise HTTPException(status_code=503, detail="Verified figure images are unavailable.")
-    if figure_id not in images:
+    if figure_id.removeprefix("figure-") not in FIGURE_PAGES:
         raise HTTPException(status_code=404, detail="Figure not found in the textbook.")
+    if figure_id not in images:
+        raise HTTPException(status_code=503, detail="The figure has not been reviewed in the local ledger.")
     return Response(images[figure_id], media_type="image/png")
 
 

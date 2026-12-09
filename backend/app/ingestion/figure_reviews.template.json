@@ -1,0 +1,44 @@
+{
+  "crop_sha256": {
+    "synthetic-figure-1": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "descriptions": {
+    "synthetic-figure-1": {
+      "replacement": {
+        "title": "Synthetic Sample Flow",
+        "caption": "Synthetic example caption; unrelated to the supplied textbook.",
+        "diagram_type": "flowchart",
+        "visible_labels": [
+          "Start",
+          "Finish"
+        ],
+        "axes": [],
+        "legends": [],
+        "explicit_values": [],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Start",
+            "kind": "process"
+          },
+          {
+            "id": "finish",
+            "label": "Finish",
+            "kind": "process"
+          }
+        ],
+        "relationships": [
+          {
+            "source": "start",
+            "target": "finish",
+            "condition": null
+          }
+        ],
+        "branch_conditions": [],
+        "trends_and_comparisons": [],
+        "uncertain_information": []
+      },
+      "notes": "Synthetic example only. Replace it with a human-verified local review."
+    }
+  }
+}

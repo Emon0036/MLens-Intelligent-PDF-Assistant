@@ -12,6 +12,7 @@ from app.config import PROJECT_ROOT, Settings
 from app.ingestion.chunking import figure_content
 from app.ingestion.extract import ExtractionError
 from app.ingestion.figure_layout import FigureCrop
+from app.ingestion.figure_reviews import FigureReviewLedger, initialize_figure_review_ledger
 from app.ingestion.figure_vision import GeminiVision, VisionDescription, VisionFailure, ground_description
 from app.ingestion.figures import build_figures, cache_key, describe_crop, read_caption_source
 from app.ingestion.knowledge_sources import source_references
@@ -69,14 +70,54 @@ def test_figures_on_same_page_have_separate_bounds(figure_outputs, page):
 def test_no_key_reports_blocked_without_placeholder_text(figure_outputs):
     figures, _, report = figure_outputs
     assert report["generation_counts"]["blocked"] == 18
-    reviewed = {"2.2.1", "5.3.1", "7.1.1", "8.2.1"}
-    assert report["description_review_counts"]["pending"] == len(EXPECTED) - len(reviewed)
+    assert report["description_review_counts"]["pending"] == 0
     for figure in figures:
         assert figure["generation"]["reason"] == "missing_backend_gemini_key"
-        if figure["number"] in reviewed:
-            assert figure["description_source"] == "manual_pdf_review"
-        else:
-            assert figure["description"] is None and figure["review_status"] == "pending"
+        assert figure["description_source"] == "manual_pdf_review"
+        assert figure["review_status"] == "manually_checked" and figure["description"] is not None
+
+
+def test_missing_ledger_extracts_all_figures_as_caption_only(extracted, textbook_path, tmp_path):
+    extracted_dir, _ = extracted
+    ledger_path = tmp_path / "private-reviews.json"
+    figure_dir = tmp_path / "crops"
+    report = build_figures(
+        textbook_path, extracted_dir, figure_dir,
+        Settings(_env_file=None, GEMINI_API_KEY=None, figure_reviews_path=ledger_path),
+    )
+    figures = json.loads((extracted_dir / "figures.json").read_text(encoding="utf-8"))
+    assert report["figure_count"] == 18
+    assert report["crops_manually_checked"] == 0
+    assert report["description_review_counts"]["pending"] == 18
+    assert len(list(figure_dir.glob("figure-*.png"))) == 18
+    assert all(figure["description"] is None and figure["review_status"] == "pending" for figure in figures)
+    assert not ledger_path.exists()
+
+
+def test_initialize_review_ledger_is_empty_and_never_overwrites(extracted, textbook_path, tmp_path):
+    extracted_dir, _ = extracted
+    ledger_path = tmp_path / "figure_reviews.json"
+    settings = Settings(_env_file=None, GEMINI_API_KEY=None, figure_reviews_path=ledger_path)
+    report = build_figures(
+        textbook_path, extracted_dir, tmp_path / "crops", settings, initialize_reviews=True,
+    )
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    assert report["figure_count"] == 18
+    assert ledger == {"crop_sha256": {}, "descriptions": {number: {} for number in EXPECTED}}
+    with pytest.raises(FileExistsError, match="not overwritten"):
+        initialize_figure_review_ledger(ledger_path, list(EXPECTED))
+
+
+def test_public_ledger_template_is_synthetic_and_not_a_runtime_ledger():
+    template_path = PROJECT_ROOT / "backend/app/ingestion/figure_reviews.template.json"
+    template_text = template_path.read_text(encoding="utf-8")
+    template = json.loads(template_text)
+    assert set(template) == {"crop_sha256", "descriptions"}
+    assert set(template["descriptions"]) == {"synthetic-figure-1"}
+    assert "Synthetic" in template_text and "Machine Learning Essentials" not in template_text
+    VisionDescription.model_validate(template["descriptions"]["synthetic-figure-1"]["replacement"])
+    with pytest.raises(ValueError):
+        FigureReviewLedger.model_validate(template)
 
 
 def test_loan_tree_preserves_original_thresholds_and_every_branch(figure_outputs):

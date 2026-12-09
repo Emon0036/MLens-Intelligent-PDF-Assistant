@@ -24,10 +24,14 @@ test-results/
 
 # Local and generated files
 .cache/
+.history/
 tmp/
 temp/
 *.tmp
 *.log
+/backend/evaluation/results/groq_*.json
+/backend/app/ingestion/figure_reviews.json
+/backend/data/figure_reviews.json
 /artifacts/
 *.faiss
 .DS_Store

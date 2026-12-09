@@ -39,5 +39,18 @@ class AnswerDraft(StrictModel):
     calculations: list[CalculationPlan] = Field(default_factory=list, max_length=8)
 
 
+class CalculationDraft(StrictModel):
+    """Calculation-only provider output, with no field for model arithmetic."""
+
+    status: Literal["answer", "insufficient_evidence"]
+    calculation: CalculationPlan | None = None
+    calculations: list[CalculationPlan] = Field(default_factory=list, max_length=8)
+
+
+class ProseDraft(StrictModel):
+    status: Literal["answer", "correction", "insufficient_evidence"]
+    claims: list[Claim] = Field(default_factory=list, max_length=12)
+
+
 class ClaimReview(StrictModel):
     supported: list[StrictBool] = Field(max_length=12)
