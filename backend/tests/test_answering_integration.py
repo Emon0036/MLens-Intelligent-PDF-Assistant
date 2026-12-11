@@ -65,4 +65,5 @@ def test_real_retrieval_and_local_calculator_use_the_persisted_evidence(textbook
     )
 
     assert "Result: 235 thousand dollars." in result["answer"]
+    assert "- Formula: 40 + 2.1 × area - 1.5 × age\n" in result["answer"]
     assert any(source["type"] == "formula" and source["page"] == 16 for source in result["sources"])

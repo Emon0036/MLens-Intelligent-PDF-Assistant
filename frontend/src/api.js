@@ -57,7 +57,9 @@ export function isAnswer(data) {
 export async function askQuestion(question, signal) {
   const data = await getJson('/ask', {
     signal,
-    timeout: 70000, // Allows the backend's separate generation and support-check requests.
+    // Allows generation and support-check requests, model fallback, bounded
+    // rate-limit waits, and one regeneration on the backend.
+    timeout: 180000,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ question }),

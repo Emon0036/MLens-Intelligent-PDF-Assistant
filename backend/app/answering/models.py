@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, StrictBool, StrictInt
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, FiniteFloat, StrictBool, StrictInt
 
 
 class StrictModel(BaseModel):
@@ -24,6 +24,15 @@ Vector = Annotated[list[Numeric], Field(min_length=1, max_length=256)]
 Matrix = Annotated[list[Vector], Field(min_length=1, max_length=256)]
 
 
+def _null_as_empty(value):
+    # The draft instructions allow unused fields to be null; for optional
+    # list fields that means "none", not a malformed response.
+    return [] if value is None else value
+
+
+NullableList = BeforeValidator(_null_as_empty)
+
+
 class CalculationPlan(StrictModel):
     formula_id: str = Field(pattern=r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
     evidence_id: str = Field(min_length=1)
@@ -34,9 +43,9 @@ class CalculationPlan(StrictModel):
 
 class AnswerDraft(StrictModel):
     status: Literal["answer", "correction", "insufficient_evidence"]
-    claims: list[Claim] = Field(default_factory=list, max_length=12)
+    claims: Annotated[list[Claim], NullableList] = Field(default_factory=list, max_length=12)
     calculation: CalculationPlan | None = None
-    calculations: list[CalculationPlan] = Field(default_factory=list, max_length=8)
+    calculations: Annotated[list[CalculationPlan], NullableList] = Field(default_factory=list, max_length=8)
 
 
 class CalculationDraft(StrictModel):
@@ -44,12 +53,12 @@ class CalculationDraft(StrictModel):
 
     status: Literal["answer", "insufficient_evidence"]
     calculation: CalculationPlan | None = None
-    calculations: list[CalculationPlan] = Field(default_factory=list, max_length=8)
+    calculations: Annotated[list[CalculationPlan], NullableList] = Field(default_factory=list, max_length=8)
 
 
 class ProseDraft(StrictModel):
     status: Literal["answer", "correction", "insufficient_evidence"]
-    claims: list[Claim] = Field(default_factory=list, max_length=12)
+    claims: Annotated[list[Claim], NullableList] = Field(default_factory=list, max_length=12)
 
 
 class ClaimReview(StrictModel):

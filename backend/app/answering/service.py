@@ -202,6 +202,17 @@ def _table_contrast(question: str, claims: list[Claim], supplied: dict[str, dict
     return ""
 
 
+def _formula_display(formula: dict) -> str:
+    """Show the verified formula: its printed textbook form, else its checked expression."""
+    printed = formula.get("printed_form")
+    if isinstance(printed, str) and printed.strip():
+        return printed.strip().rstrip(".")
+    expression = formula.get("expression")
+    if not isinstance(expression, str) or not expression.strip():
+        return ""
+    return expression.strip().replace("**", "^").replace(" * ", " × ")
+
+
 class AnswerService:
     def __init__(
         self,
@@ -262,7 +273,20 @@ class AnswerService:
                         record = corpus.chunks[identifier]
                         if supports(slug, record):
                             supplied.setdefault(identifier, record)
-        draft = self.provider.draft(question, list(supplied.values()))
+        try:
+            return self._generate(question, supplied, self.provider)
+        except ProviderFailure as error:
+            # Only unusable model output is regenerated. Access, rate-limit and
+            # timeout failures have already been handled by the provider.
+            alternate = getattr(self.provider, "alternate", None)
+            retry = alternate() if type(error) is ProviderFailure and callable(alternate) else None
+            if retry is None:
+                raise
+            logger.warning("Regenerating with an alternate model after: %s", error.diagnostic)
+            return self._generate(question, supplied, retry)
+
+    def _generate(self, question: str, supplied: dict[str, dict], provider: AnswerProvider) -> dict:
+        draft = provider.draft(question, list(supplied.values()))
         if not isinstance(draft, AnswerDraft):
             raise ProviderFailure("invalid_model_response")
         if draft.status == "insufficient_evidence":
@@ -284,14 +308,16 @@ class AnswerService:
             raise ProviderFailure("invalid_model_response")
         if requires_calculation(question):
             raise ProviderFailure("missing_deterministic_calculation_plan")
-        return self._ground_claims(question, draft.claims, supplied)
+        return self._ground_claims(question, draft.claims, supplied, provider)
 
     def _ground_claims(
         self,
         question: str,
         claims: list[Claim],
         supplied: dict[str, dict],
+        provider: AnswerProvider | None = None,
     ) -> dict:
+        provider = provider or self.provider
         used_ids: set[str] = set()
         review_claims = []
         for claim in claims:
@@ -318,7 +344,7 @@ class AnswerService:
         review_records = [
             self._review_record(supplied[identifier]) for identifier in sorted(used_ids)
         ]
-        review = self.provider.review(question, review_claims, review_records)
+        review = provider.review(question, review_claims, review_records)
         supported = getattr(review, "supported", None)
         if (
             not isinstance(supported, list)
@@ -407,8 +433,11 @@ class AnswerService:
         steps = "\n".join(f"- {step}" for step in result.steps)
         basis = SUPPLEMENTAL.get(plan.formula_id)
         source_note = f"\nTextbook basis: {basis.basis}" if basis else ""
+        shown = _formula_display(formula)
         answer = (
-            f"Using {formula['title']}:\n{steps}\n\n"
+            f"Using {formula['title']}:\n"
+            + (f"- Formula: {shown}\n" if shown else "")
+            + f"{steps}\n\n"
             f"Result: {rendered_value} {formula['output_unit']}.{source_note}"
         )
         sources = _public_sources([supplied[identifier] for identifier in sorted(used_ids)])
@@ -502,6 +531,10 @@ def create_answer_service(settings: Settings) -> AnswerService:
     except (OSError, ValueError, KeyError, ImportError, RuntimeError) as error:
         logger.warning("Answer service initialization failed: %s", type(error).__name__)
         raise AnswerServiceUnavailable("Local textbook artifacts are unavailable.") from None
-    adapter = GroqAnswerProvider if settings.llm_provider == "groq" else GeminiAnswerProvider
-    provider = adapter(key, settings.active_answer_model) if key else None
+    if not key:
+        provider = None
+    elif settings.llm_provider == "groq":
+        provider = GroqAnswerProvider(key, settings.active_answer_models)
+    else:
+        provider = GeminiAnswerProvider(key, settings.active_answer_model)
     return AnswerService(retriever, provider, formulas)

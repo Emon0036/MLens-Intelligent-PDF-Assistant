@@ -60,6 +60,7 @@ Copy [.env.example](./.env.example) to `.env` in the repository root for backend
 | `LLM_PROVIDER` | `groq` (default) or `gemini`. Restart FastAPI after changing it. The app does not silently switch providers. |
 | `GROQ_API_KEY` | Blank example. Set only on the backend. Uses Groq Cloud at `https://api.groq.com/openai/v1`. |
 | `GROQ_MODEL` | `openai/gpt-oss-120b` (default); choose `openai/gpt-oss-20b` explicitly for the alternative. |
+| `GROQ_FALLBACK_MODELS` | `["openai/gpt-oss-20b"]`. A JSON list, tried in order when the primary model is rate limited, times out, or returns unusable output; each Groq model has its own free-tier token budget. If every model is rate limited, the backend waits for the reset (at most 30 s in total). An answer that fails validation is regenerated once on the next model, under the same checks. `qwen/qwen3.8-27b` is allowed but not recommended. `[]` disables fallback. |
 | `GEMINI_API_KEY` | Optional, for Gemini answering or an explicit offline Gemini vision-generation job. |
 | `MLENS_ANSWER_MODEL`, `MLENS_VISION_MODEL` | Both currently default to `gemini-4-hydrogen`. Select a compatible Interactions model available to your project. |
 | `MLENS_PDF_PATH` | `Machine_Learning_Essentials.pdf`; relative paths are resolved from the repository root. |

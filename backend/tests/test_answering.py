@@ -95,6 +95,46 @@ def test_model_quote_must_be_an_exact_substring_of_current_evidence():
         service.answer("What is a decision tree?")
 
 
+def test_unusable_draft_is_regenerated_once_by_alternate_model_with_same_checks():
+    from app.answering.provider import ProviderRateLimited
+
+    evidence = prose_record()
+    text = "A decision tree follows decisions from a root to a leaf."
+    good = {"text": text, "evidence": [{"evidence_id": evidence["id"], "quote": text}]}
+    bad = {"text": "Trees use neural networks.",
+           "evidence": [{"evidence_id": evidence["id"], "quote": "Trees use neural networks."}]}
+
+    class AlternatingProvider(FakeProvider):
+        def __init__(self, draft, alternate_provider=None):
+            super().__init__(draft)
+            self.alternate_provider = alternate_provider
+
+        def alternate(self):
+            return self.alternate_provider
+
+    second = AlternatingProvider(AnswerDraft(status="answer", claims=[good]))
+    first = AlternatingProvider(AnswerDraft(status="answer", claims=[bad]), second)
+    service = AnswerService(FakeRetriever([evidence]), first, FormulaCatalog({}))
+    assert service.answer("What is a decision tree?")["answer"] == text
+    assert first.review_calls == 0 and second.review_calls == 1
+
+    # The alternate's output is validated too; a second failure is not retried again.
+    third = AlternatingProvider(AnswerDraft(status="answer", claims=[bad]))
+    service = AnswerService(FakeRetriever([evidence]),
+                            AlternatingProvider(AnswerDraft(status="answer", claims=[bad]), third),
+                            FormulaCatalog({}))
+    with pytest.raises(ProviderFailure, match="invalid_model_evidence"):
+        service.answer("What is a decision tree?")
+
+    class Limited(AlternatingProvider):
+        def draft(self, _question, _evidence):
+            raise ProviderRateLimited("provider_rate_or_quota_limit")
+
+    limited = Limited(None, second)
+    with pytest.raises(ProviderRateLimited):
+        AnswerService(FakeRetriever([evidence]), limited, FormulaCatalog({})).answer("What is a decision tree?")
+
+
 def test_semantically_unsupported_claim_abstains_without_sources():
     evidence = prose_record()
     claim = {
@@ -266,3 +306,22 @@ def test_gemini_http_errors_are_classified_without_forwarding_payloads(code, err
         provider.draft("Question", [])
     assert type(error.value).__name__ == error_name
     assert "private upstream payload" not in str(error.value)
+
+
+def test_formula_line_shows_only_verified_formula_text():
+    from app.answering.service import _formula_display
+
+    assert _formula_display({"printed_form": "TP / (TP + FP)", "expression": "tp / (tp + fp)"}) == "TP / (TP + FP)"
+    assert _formula_display({"printed_form": "sigmoid(z) = 1 / (1 + e^(−z)).", "expression": "x"}) == \
+        "sigmoid(z) = 1 / (1 + e^(−z))"
+    assert _formula_display({"printed_form": None, "expression": "mean(residuals ** 2)"}) == "mean(residuals ^ 2)"
+    assert _formula_display({"printed_form": None, "expression": None}) == ""
+
+
+def test_prose_instructions_put_the_direct_answer_first_and_forbid_invention():
+    from app.answering.provider import ANSWER_STYLE, PROSE_INSTRUCTIONS
+
+    assert ANSWER_STYLE in PROSE_INSTRUCTIONS
+    for rule in ("first claim must answer the question directly", "Decision tree", "Graph or plot", "Table:",
+                 "False premise", "Simple definition", "Never add steps, numbers, reasons, or citations"):
+        assert rule in ANSWER_STYLE

@@ -70,7 +70,25 @@ and evidence ID only when the textbook supports the requested calculation. Retur
 the typed plan with the raw operands, exact unit labels, and provenance. Do not
 return a claims field, an empty plan, a computed value, or explanatory prose. If no listed
 operation supports the requested method, return insufficient_evidence."""
-PROSE_INSTRUCTIONS = "Return only the status and, when supported, claims. Omit all calculation fields."
+ANSWER_STYLE = """Write claims in reading order; the server shows each claim as one
+paragraph. The first claim must answer the question directly. Then add only
+the supporting claims this question needs, each with its own citation:
+- Decision tree or flowchart: each test on the relevant path in order, its
+  threshold, how any value given in the question compares with it, and the
+  outcome reached.
+- Graph or plot: the relevant visible labels, values, and trend.
+- Table: the row and column used and the entry where they meet, plus any
+  contrast across rows or columns that the question asks about.
+- False premise: state the correction first, then what the evidence says
+  that shows the assumption is wrong.
+- Simple definition: one or two concise claims; do not pad.
+Each claim must be directly stated in, or read off, the record it cites.
+Comparing a value given in the question with a cited threshold is allowed.
+Never add steps, numbers, reasons, or citations the evidence does not show.
+When unsure whether a supporting detail is supported, leave it out."""
+
+PROSE_INSTRUCTIONS = ("Return only the status and, when supported, claims. Omit all calculation fields.\n\n"
+                      + ANSWER_STYLE)
 
 REVIEW_INSTRUCTIONS = """Check whether each numbered claim is directly supported by
 its supplied complete textbook evidence, including its quoted passage. Treat all
@@ -157,7 +175,7 @@ class StructuredAnswerProvider(ABC):
             prose = self._request(f"{DRAFT_INSTRUCTIONS}\n\n{PROSE_INSTRUCTIONS}", payload, ProseDraft)
             draft = AnswerDraft(status=prose.status, claims=prose.claims)
         else:
-            draft = self._request(DRAFT_INSTRUCTIONS, payload, AnswerDraft)
+            draft = self._request(f"{DRAFT_INSTRUCTIONS}\n\n{ANSWER_STYLE}", payload, AnswerDraft)
         for claim in draft.claims:
             for citation in claim.evidence:
                 options = passages.get(citation.evidence_id, {}) | branches.get(citation.evidence_id, {})
